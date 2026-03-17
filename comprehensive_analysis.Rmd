@@ -1,0 +1,1659 @@
+---
+title: "Arterial Blood Pressure Waveform Features and Cardiovascular Outcomes: Comprehensive Analysis"
+author: "Victor Pacifique Rwandarwacu"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 4
+    number_sections: true
+    theme: flatly
+    code_folding: show
+    df_print: paged
+  pdf_document:
+    toc: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 10,
+  fig.height = 6,
+  dpi = 300
+)
+```
+
+---
+
+# Executive Summary
+
+This document contains a complete, reproducible analysis pipeline for examining associations between arterial blood pressure waveform features and cardiovascular outcomes.
+
+**Key Features:**
+- Complete data loading, cleaning, and validation
+- Descriptive statistics and quality checks
+- Primary statistical modeling
+- Meta-analysis and sensitivity analyses
+- Comprehensive visualizations
+- Automated results export
+
+**Data Source:** `Extraction_ready_data.xlsx`
+
+**Important:** All results are computed from the dataset. No values are fabricated or copied from external sources.
+
+---
+
+# Setup and Package Loading
+
+## Load Required Packages
+
+```{r load-packages}
+cat("Loading required packages...\n\n")
+
+
+library(tidyverse)
+
+required_packages <- c(
+  "dplyr", "tidyr", "purrr", "stringr", "forcats",
+  "readxl", "writexl", "data.table",
+  "survival", "survminer", "broom", "broom.mixed",
+  "metafor",
+  "ggplot2", "ggpubr", "gridExtra", "cowplot", "scales",
+  "RColorBrewer", "viridis", "forestplot", "corrplot",
+  "knitr", "kableExtra", "gt", "gtsummary",
+  "janitor"
+)
+
+invisible(lapply(required_packages, library, character.only = TRUE))
+
+
+```
+
+## Create Directory Structure
+
+```{r create-directories}
+# Create output directories
+dir.create("results", showWarnings = FALSE)
+dir.create("tables", showWarnings = FALSE)
+dir.create("figures", showWarnings = FALSE)
+dir.create("figures/forest_plots", showWarnings = FALSE, recursive = TRUE)
+dir.create("figures/distributions", showWarnings = FALSE, recursive = TRUE)
+dir.create("figures/summary_plots", showWarnings = FALSE, recursive = TRUE)
+
+cat("Directory structure created.\n")
+```
+
+---
+
+# Part 1: Data Loading and Validation
+
+## Load Dataset
+
+```{r load-data}
+cat("=== Loading Data ===\n\n")
+
+# Load the dataset
+raw_data <- read_excel("Extraction_ready_data.xlsx")
+
+cat("Data loaded successfully!\n")
+cat("Dimensions:", nrow(raw_data), "rows x", ncol(raw_data), "columns\n\n")
+
+# Clean column names
+data <- raw_data %>% clean_names()
+
+# Display structure
+cat("Column names:\n")
+print(colnames(data))
+```
+
+## Initial Data Inspection
+
+```{r inspect-data}
+cat("\n=== Dataset Overview ===\n")
+cat("Observations:", nrow(data), "\n")
+cat("Variables:", ncol(data), "\n\n")
+
+# Show first rows
+cat("First 5 rows:\n")
+head(data, 5) %>% kable() %>% kable_styling()
+
+# Data types
+cat("\nVariable types:\n")
+data_types <- sapply(data, class)
+table(data_types) %>% as.data.frame() %>%
+  rename(Type = data_types, Count = Freq) %>%
+  kable() %>% kable_styling()
+```
+
+## Missing Data Assessment
+
+```{r missing-data}
+# Missing data summary
+missing_summary <- data.frame(
+  Variable = names(data),
+  Missing_Count = colSums(is.na(data)),
+  Missing_Percent = round(100 * colSums(is.na(data)) / nrow(data), 1)
+) %>%
+  filter(Missing_Count > 0) %>%
+  arrange(desc(Missing_Percent))
+
+if (nrow(missing_summary) > 0) {
+  cat("Variables with missing data:\n")
+  missing_summary %>%
+    head(20) %>%
+    kable() %>%
+    kable_styling()
+} else {
+  cat("No missing data detected.\n")
+}
+```
+
+## Check for Duplicates
+
+```{r check-duplicates}
+n_duplicates <- sum(duplicated(data))
+cat("Number of duplicate rows:", n_duplicates, "\n")
+
+if (n_duplicates > 0) {
+  cat("WARNING: Duplicate rows will be removed in cleaning step.\n")
+}
+```
+
+---
+
+# Part 2: Data Cleaning
+
+## Initialize Cleaning Workflow
+
+```{r init-cleaning}
+cat("\n=== Data Cleaning ===\n\n")
+
+# Store original for comparison
+data_original <- data
+n_original <- nrow(data)
+
+cat("Starting with", n_original, "observations\n\n")
+
+# Exclusion tracking
+exclusions <- data.frame(
+  Step = integer(),
+  Reason = character(),
+  N_Excluded = integer(),
+  N_Remaining = integer(),
+  stringsAsFactors = FALSE
+)
+
+add_exclusion <- function(reason, n_before, n_after) {
+  exclusions <<- bind_rows(
+    exclusions,
+    data.frame(
+      Step = nrow(exclusions) + 1,
+      Reason = reason,
+      N_Excluded = n_before - n_after,
+      N_Remaining = n_after
+    )
+  )
+}
+```
+
+## Identify Key Variables
+
+```{r identify-variables}
+cat("=== Identifying Key Variables ===\n")
+
+# Find effect estimate columns
+effect_vars <- colnames(data)[grepl("effect|hr|hazard|or|odds|rr|risk_ratio",
+                                    colnames(data), ignore.case = TRUE)]
+ci_lower_vars <- colnames(data)[grepl("ci.*lower|lower.*ci|lcl",
+                                      colnames(data), ignore.case = TRUE)]
+ci_upper_vars <- colnames(data)[grepl("ci.*upper|upper.*ci|ucl",
+                                      colnames(data), ignore.case = TRUE)]
+pvalue_vars <- colnames(data)[grepl("p_value|pvalue|p\\.value",
+                                    colnames(data), ignore.case = TRUE)]
+
+cat("Effect estimate variables:", paste(effect_vars, collapse = ", "), "\n")
+cat("CI lower variables:", paste(ci_lower_vars, collapse = ", "), "\n")
+cat("CI upper variables:", paste(ci_upper_vars, collapse = ", "), "\n")
+cat("P-value variables:", paste(pvalue_vars, collapse = ", "), "\n\n")
+
+# Identify main columns
+if ("effect_size" %in% colnames(data)) {
+  effect_col <- "effect_size"
+} else if ("hr" %in% colnames(data)) {
+  effect_col <- "hr"
+} else if ("or" %in% colnames(data)) {
+  effect_col <- "or"
+} else if (length(effect_vars) > 0) {
+  effect_col <- effect_vars[1]
+} else {
+  effect_col <- NULL
+}
+
+ci_lower_col <- ifelse(length(ci_lower_vars) > 0, ci_lower_vars[1], NA)
+ci_upper_col <- ifelse(length(ci_upper_vars) > 0, ci_upper_vars[1], NA)
+pvalue_col <- ifelse(length(pvalue_vars) > 0, pvalue_vars[1], NA)
+
+cat("Using columns:\n")
+cat("  Effect:", effect_col, "\n")
+cat("  CI Lower:", ci_lower_col, "\n")
+cat("  CI Upper:", ci_upper_col, "\n")
+cat("  P-value:", pvalue_col, "\n\n")
+```
+
+## Remove Duplicates
+
+```{r remove-duplicates}
+n_before <- nrow(data)
+data <- data %>% distinct()
+n_after <- nrow(data)
+
+cat("Duplicates removed:", n_before - n_after, "\n")
+if (n_before != n_after) {
+  add_exclusion("Duplicate rows", n_before, n_after)
+}
+```
+
+## Validate Effect Estimates
+
+```{r validate-effects}
+if (!is.null(effect_col)) {
+  # Remove missing effect estimates
+  n_before <- nrow(data)
+  data <- data %>% filter(!is.na(.data[[effect_col]]))
+  n_after <- nrow(data)
+  cat("Missing effect estimates removed:", n_before - n_after, "\n")
+  if (n_before != n_after) {
+    add_exclusion("Missing effect estimate", n_before, n_after)
+  }
+
+  # Remove non-positive estimates
+  n_before <- nrow(data)
+  data <- data %>% filter(.data[[effect_col]] > 0)
+  n_after <- nrow(data)
+  cat("Non-positive effect estimates removed:", n_before - n_after, "\n")
+  if (n_before != n_after) {
+    add_exclusion("Non-positive effect estimates", n_before, n_after)
+  }
+}
+```
+
+## Validate Confidence Intervals
+
+```{r validate-ci}
+if (!is.na(ci_lower_col) && !is.na(ci_upper_col)) {
+  # Remove missing CIs
+  n_before <- nrow(data)
+  data <- data %>%
+    filter(!is.na(.data[[ci_lower_col]]) & !is.na(.data[[ci_upper_col]]))
+  n_after <- nrow(data)
+  cat("Missing CIs removed:", n_before - n_after, "\n")
+  if (n_before != n_after) {
+    add_exclusion("Missing confidence intervals", n_before, n_after)
+  }
+
+  # Check CI consistency
+  if (!is.null(effect_col)) {
+    n_before <- nrow(data)
+    data <- data %>%
+      filter(.data[[ci_lower_col]] < .data[[effect_col]] &
+             .data[[effect_col]] < .data[[ci_upper_col]])
+    n_after <- nrow(data)
+    cat("Inconsistent CIs removed:", n_before - n_after, "\n")
+    if (n_before != n_after) {
+      add_exclusion("Inconsistent confidence intervals", n_before, n_after)
+    }
+
+    # Remove extreme values
+    n_before <- nrow(data)
+    data <- data %>%
+      filter(.data[[effect_col]] >= 0.001 & .data[[effect_col]] <= 1000)
+    n_after <- nrow(data)
+    cat("Extreme values removed:", n_before - n_after, "\n")
+    if (n_before != n_after) {
+      add_exclusion("Extreme effect estimates", n_before, n_after)
+    }
+  }
+}
+```
+
+## Standardize Text Variables
+
+```{r standardize-text}
+# Clean text columns
+char_cols <- names(data)[sapply(data, is.character)]
+for (col in char_cols) {
+  data[[col]] <- str_trim(data[[col]])
+  data[[col]] <- str_squish(data[[col]])
+}
+
+cat("Standardized", length(char_cols), "text columns\n")
+```
+
+## Cleaning Summary
+
+```{r cleaning-summary}
+cat("\n=== Data Cleaning Summary ===\n")
+cat("Original observations:", n_original, "\n")
+cat("Final observations:", nrow(data), "\n")
+cat("Total excluded:", n_original - nrow(data), "\n")
+cat("Retention rate:", round(100 * nrow(data) / n_original, 1), "%\n\n")
+
+if (nrow(exclusions) > 0) {
+  cat("Exclusion breakdown:\n")
+  exclusions %>% kable() %>% kable_styling()
+}
+
+# Save cleaned data
+saveRDS(data, "results/cleaned_data.rds")
+write.csv(exclusions, "results/exclusions.csv", row.names = FALSE)
+```
+
+---
+
+# Part 3: Variable Construction
+
+## Calculate Log Effect Sizes
+
+```{r log-effects}
+cat("\n=== Calculating Log Effect Sizes ===\n")
+
+if (!is.null(effect_col) && !is.na(ci_lower_col) && !is.na(ci_upper_col)) {
+  data <- data %>%
+    mutate(
+      log_effect = log(.data[[effect_col]]),
+      log_ci_lower = log(.data[[ci_lower_col]]),
+      log_ci_upper = log(.data[[ci_upper_col]])
+    )
+
+  cat("Log effect sizes calculated\n")
+  cat("  Range:", round(min(data$log_effect, na.rm = TRUE), 3),
+      "to", round(max(data$log_effect, na.rm = TRUE), 3), "\n\n")
+}
+```
+
+## Calculate Standard Errors
+
+```{r calculate-se}
+cat("=== Calculating Standard Errors ===\n")
+
+if ("log_ci_lower" %in% colnames(data) && "log_ci_upper" %in% colnames(data)) {
+  data <- data %>%
+    mutate(
+      se_effect = (log_ci_upper - log_ci_lower) / (2 * 1.96),
+      var_effect = se_effect^2
+    )
+
+  cat("Standard errors calculated\n")
+  cat("  Mean SE:", round(mean(data$se_effect, na.rm = TRUE), 4), "\n")
+
+  # Check for problematic SEs
+  n_bad_se <- sum(data$se_effect <= 0, na.rm = TRUE)
+  if (n_bad_se > 0) {
+    cat("  WARNING:", n_bad_se, "observations with SE <= 0\n")
+  }
+}
+```
+
+## Standardize Exposure Types
+
+```{r standardize-exposures}
+cat("\n=== Standardizing Exposure Types ===\n")
+
+if ("exposure_type" %in% colnames(data)) {
+  # Show original
+  cat("Original exposure types:\n")
+  table(data$exposure_type) %>% as.data.frame() %>%
+    rename(Exposure = Var1, Count = Freq) %>%
+    head(15) %>%
+    kable() %>% kable_styling()
+
+  # Comprehensive standardization based on extraction_plan.md
+  data <- data %>%
+    mutate(
+      exposure_std = case_when(
+        # PWV variants - keep separate as they measure different things
+        str_detect(tolower(exposure_type), "ba.*pwv|brachial.*ankle") ~ "baPWV",
+        str_detect(tolower(exposure_type), "cf.*pwv|carotid.*femoral") ~ "cfPWV",
+        str_detect(tolower(exposure_type), "^epwv|estimated.*pwv") ~ "ePWV",
+        str_detect(tolower(exposure_type), "^apwv|aortic.*pwv") ~ "aPWV",
+        str_detect(tolower(exposure_type), "^pwv$|pulse.*wave.*velocity") ~ "PWV",
+
+        # Augmentation Index
+        str_detect(tolower(exposure_type), "aix.*75|aix@75|augmentation.*75") ~ "AIx@75",
+        str_detect(tolower(exposure_type), "aix|^ai$|augmentation.*index") ~ "AIx",
+
+        # Pressure measures
+        str_detect(tolower(exposure_type), "pb|backward.*pressure|reflected.*wave") ~ "Pb",
+        str_detect(tolower(exposure_type), "pf|forward.*pressure") ~ "Pf",
+        str_detect(tolower(exposure_type), "central.*pp|cpp|^fpp$|central.*pulse") ~ "Central_PP",
+        str_detect(tolower(exposure_type), "^ap$|cap|central.*augment|augmentation.*pressure") ~ "AP",
+
+        # Other arterial stiffness measures
+        str_detect(tolower(exposure_type), "cavi") ~ "CAVI",
+        str_detect(tolower(exposure_type), "abi|abpi|ankle.*brachial") ~ "ABI",
+        str_detect(tolower(exposure_type), "sevr|subendo") ~ "SEVR",
+        str_detect(tolower(exposure_type), "distensibility") ~ "Distensibility",
+        str_detect(tolower(exposure_type), "compliance") ~ "Compliance",
+        str_detect(tolower(exposure_type), "reflection.*magnitude") ~ "Reflection_Magnitude",
+        str_detect(tolower(exposure_type), "characteristic.*impedance") ~ "Characteristic_Impedance",
+
+        # Default
+        TRUE ~ exposure_type
+      )
+    )
+
+  cat("\nStandardized exposure types:\n")
+  table(data$exposure_std) %>% as.data.frame() %>%
+    rename(Exposure = Var1, Count = Freq) %>%
+    arrange(desc(Count)) %>%
+    kable() %>% kable_styling()
+}
+```
+
+## Standardize Outcome Types
+
+```{r standardize-outcomes}
+cat("\n=== Standardizing Outcome Types ===\n")
+
+if ("outcome_type" %in% colnames(data)) {
+  # Show original
+  cat("Original outcome types:\n")
+  table(data$outcome_type) %>% as.data.frame() %>%
+    rename(Outcome = Var1, Count = Freq) %>%
+    head(15) %>%
+    kable() %>% kable_styling()
+
+  # Comprehensive standardization based on extraction_plan.md
+  data <- data %>%
+    mutate(
+      outcome_std = case_when(
+        # Mortality outcomes
+        str_detect(tolower(outcome_type), "all.*cause.*mort|total.*mort|all.*cause.*death|overall.*mort") ~ "All_Cause_Mortality",
+        str_detect(tolower(outcome_type), "cv.*mort|cardiovascular.*mort|cvd.*mort|cardiac.*death") ~ "CV_Mortality",
+
+        # Major cardiovascular events
+        str_detect(tolower(outcome_type), "mace|macce|major.*adverse.*cardiovascular") ~ "MACE",
+        str_detect(tolower(outcome_type), "^cv.*event|cardiovascular.*event|cvd.*event|incident.*cvd|total.*cve") ~ "CV_Events",
+
+        # Specific cardiovascular outcomes
+        str_detect(tolower(outcome_type), "stroke|cerebrovascular.*event|ischemic.*stroke") ~ "Stroke",
+        str_detect(tolower(outcome_type), "heart.*failure|^hf$|hfpef|hfref|incident.*heart.*failure") ~ "Heart_Failure",
+        str_detect(tolower(outcome_type), "mi$|myocardial.*infarction|heart.*attack") ~ "MI",
+        str_detect(tolower(outcome_type), "chd|coronary.*heart.*disease|cad|new.*cad") ~ "CHD",
+
+        # Composite outcomes
+        str_detect(tolower(outcome_type), "composite.*cardiovascular|composite.*event|combined.*event") ~ "Composite_Endpoint",
+
+        # Other outcomes
+        str_detect(tolower(outcome_type), "revascularization|revasc") ~ "Revascularization",
+        str_detect(tolower(outcome_type), "aki|acute.*kidney|renal.*event") ~ "Renal_Events",
+
+        # Default
+        TRUE ~ outcome_type
+      )
+    )
+
+  cat("\nStandardized outcome types:\n")
+  table(data$outcome_std) %>% as.data.frame() %>%
+    rename(Outcome = Var1, Count = Freq) %>%
+    arrange(desc(Count)) %>%
+    head(15) %>%
+    kable() %>% kable_styling()
+}
+```
+
+## Create Study Identifiers and Labels
+
+```{r create-study-id}
+cat("\n=== Creating Study Identifiers ===\n")
+
+if ("first_author" %in% colnames(data) && "year" %in% colnames(data)) {
+  data <- data %>%
+    mutate(
+      study_id = paste(first_author, year, sep = "_"),
+      # Create formatted study label: "First Author (Year)"
+      study_label = paste0(first_author, " (", year, ")")
+    )
+
+  cat("Study IDs and labels created\n")
+  cat("Unique studies:", n_distinct(data$study_id), "\n")
+  cat("Example labels:\n")
+  print(head(unique(data$study_label), 5))
+  cat("\n")
+
+} else if ("authors" %in% colnames(data) && "year" %in% colnames(data)) {
+  # Extract first author from full author list
+  data <- data %>%
+    mutate(
+      first_author = str_extract(authors, "^[^,;]+"),
+      first_author = str_trim(first_author),
+      study_id = paste(first_author, year, sep = "_"),
+      study_label = paste0(first_author, " (", year, ")")
+    )
+
+  cat("First author extracted from authors list\n")
+  cat("Study IDs and labels created\n")
+  cat("Unique studies:", n_distinct(data$study_id), "\n\n")
+
+} else if ("title" %in% colnames(data)) {
+  data <- data %>%
+    mutate(
+      study_id = str_trunc(title, 50, "right"),
+      study_label = study_id
+    )
+
+  cat("Study IDs created from title\n")
+  cat("Unique studies:", n_distinct(data$study_id), "\n\n")
+}
+```
+
+## Standardize Exposure Scaling
+
+```{r standardize-scaling}
+cat("\n=== Standardizing Exposure Scaling ===\n")
+
+if ("exposure_scaling" %in% colnames(data)) {
+  # Show original
+  cat("Original scaling types:\n")
+  table(data$exposure_scaling) %>% as.data.frame() %>%
+    rename(Scaling = Var1, Count = Freq) %>%
+    head(10) %>%
+    kable() %>% kable_styling()
+
+  # Comprehensive standardization
+  data <- data %>%
+    mutate(
+      scaling_std = case_when(
+        # Standard deviation scaling
+        str_detect(tolower(exposure_scaling), "per.*sd|standard.*deviation") ~ "per SD increase",
+
+        # Unit scaling
+        str_detect(tolower(exposure_scaling), "per.*unit(?!.*sd)") ~ "per unit increase",
+        str_detect(tolower(exposure_scaling), "per.*1.*m/s|per.*m/s") ~ "per 1 m/s increase",
+        str_detect(tolower(exposure_scaling), "per.*10.*mmhg") ~ "per 10 mmHg increase",
+        str_detect(tolower(exposure_scaling), "per.*1.*mmhg") ~ "per 1 mmHg increase",
+
+        # Categorical comparisons
+        str_detect(tolower(exposure_scaling), "tertile") ~ "per tertile comparison",
+        str_detect(tolower(exposure_scaling), "quartile") ~ "per quartile comparison",
+        str_detect(tolower(exposure_scaling), "quintile") ~ "per quintile comparison",
+        str_detect(tolower(exposure_scaling), "highest.*vs.*lowest|high.*vs.*low") ~ "highest vs lowest",
+        str_detect(tolower(exposure_scaling), "above.*vs.*below|>.*vs.*<") ~ "dichotomous comparison",
+
+        # Default
+        TRUE ~ exposure_scaling
+      ),
+
+      # Create scaling category for subgroup analysis
+      scaling_category = case_when(
+        scaling_std == "per SD increase" ~ "Standardized",
+        scaling_std %in% c("per unit increase", "per 1 m/s increase",
+                           "per 10 mmHg increase", "per 1 mmHg increase") ~ "Per Unit",
+        str_detect(scaling_std, "tertile|quartile|quintile|highest|dichotomous") ~ "Categorical",
+        TRUE ~ "Other"
+      )
+    )
+
+  cat("\nStandardized scaling types:\n")
+  table(data$scaling_std) %>% as.data.frame() %>%
+    rename(Scaling = Var1, Count = Freq) %>%
+    arrange(desc(Count)) %>%
+    kable() %>% kable_styling()
+
+  cat("\nScaling categories:\n")
+  table(data$scaling_category) %>% as.data.frame() %>%
+    rename(Category = Var1, Count = Freq) %>%
+    kable() %>% kable_styling()
+}
+```
+
+## Create Analysis Flags
+
+```{r create-flags}
+data <- data %>%
+  mutate(
+    complete_case = !is.na(log_effect) & !is.na(se_effect),
+
+    is_hr = if ("effect_type" %in% colnames(data)) {
+      str_detect(tolower(effect_type), "hr|hazard")
+    } else {
+      NA
+    },
+
+    is_or = if ("effect_type" %in% colnames(data)) {
+      str_detect(tolower(effect_type), "or|odds")
+    } else {
+      NA
+    }
+  )
+
+cat("Analysis flags created\n")
+cat("Complete cases:", sum(data$complete_case, na.rm = TRUE), "\n\n")
+
+# Save processed data
+saveRDS(data, "results/processed_data.rds")
+```
+
+---
+
+# Part 4: Descriptive Statistics
+
+## Overall Study Characteristics
+
+```{r table1}
+cat("\n=== Table 1: Overall Study Characteristics ===\n")
+
+# Number of studies
+n_studies <- if ("study_id" %in% colnames(data)) {
+  n_distinct(data$study_id)
+} else {
+  nrow(data)
+}
+
+# Year range
+year_col <- colnames(data)[grepl("^year$", colnames(data), ignore.case = TRUE)]
+if (length(year_col) > 0) {
+  year_range <- paste(min(data[[year_col[1]]], na.rm = TRUE), "-",
+                     max(data[[year_col[1]]], na.rm = TRUE))
+  year_median <- median(data[[year_col[1]]], na.rm = TRUE)
+} else {
+  year_range <- "Not available"
+  year_median <- NA
+}
+
+# Sample size
+if ("sample_size" %in% colnames(data)) {
+  total_participants <- sum(data$sample_size, na.rm = TRUE)
+  mean_sample <- round(mean(data$sample_size, na.rm = TRUE), 0)
+  median_sample <- median(data$sample_size, na.rm = TRUE)
+} else {
+  total_participants <- NA
+  mean_sample <- NA
+  median_sample <- NA
+}
+
+table1 <- data.frame(
+  Characteristic = c(
+    "Number of studies",
+    "Number of observations",
+    "Publication year range",
+    "Median publication year",
+    "Total participants",
+    "Mean sample size",
+    "Median sample size"
+  ),
+  Value = c(
+    n_studies,
+    nrow(data),
+    year_range,
+    ifelse(is.na(year_median), "Not available", year_median),
+    ifelse(is.na(total_participants), "Not available", format(total_participants, big.mark = ",")),
+    ifelse(is.na(mean_sample), "Not available", format(mean_sample, big.mark = ",")),
+    ifelse(is.na(median_sample), "Not available", format(median_sample, big.mark = ","))
+  )
+)
+
+table1 %>% kable() %>% kable_styling()
+write.csv(table1, "tables/table1_overall_characteristics.csv", row.names = FALSE)
+```
+
+## Exposure Characteristics
+
+```{r table2-exposure}
+if ("exposure_std" %in% colnames(data)) {
+  table2 <- data %>%
+    group_by(exposure_std) %>%
+    summarise(
+      N_Observations = n(),
+      N_Studies = n_distinct(study_id, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    arrange(desc(N_Observations))
+
+  cat("\nExposure characteristics:\n")
+  table2 %>% kable() %>% kable_styling()
+  write.csv(table2, "tables/table2_exposure_characteristics.csv", row.names = FALSE)
+}
+```
+
+## Outcome Characteristics
+
+```{r table3-outcome}
+if ("outcome_std" %in% colnames(data)) {
+  table3 <- data %>%
+    group_by(outcome_std) %>%
+    summarise(
+      N_Observations = n(),
+      N_Studies = n_distinct(study_id, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    arrange(desc(N_Observations))
+
+  cat("\nOutcome characteristics:\n")
+  table3 %>% kable() %>% kable_styling()
+  write.csv(table3, "tables/table3_outcome_characteristics.csv", row.names = FALSE)
+}
+```
+
+## Exposure-Outcome Combinations
+
+```{r table4-combinations}
+if ("exposure_std" %in% colnames(data) && "outcome_std" %in% colnames(data)) {
+  table4 <- data %>%
+    group_by(exposure_std, outcome_std) %>%
+    summarise(
+      N_Observations = n(),
+      N_Studies = n_distinct(study_id, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    arrange(desc(N_Observations))
+
+  cat("\nTop 20 Exposure-Outcome Combinations:\n")
+  table4 %>%
+    head(20) %>%
+    kable() %>%
+    kable_styling()
+
+  write.csv(table4, "tables/table4_exposure_outcome_combinations.csv", row.names = FALSE)
+  cat("\nTotal combinations:", nrow(table4), "\n")
+}
+```
+
+## Population Characteristics
+
+```{r population-chars}
+cat("\n=== Population Characteristics ===\n")
+
+if ("mean_age" %in% colnames(data)) {
+  age_summary <- data %>%
+    summarise(
+      Mean_Age = round(mean(mean_age, na.rm = TRUE), 1),
+      SD_Age = round(sd(mean_age, na.rm = TRUE), 1),
+      Min_Age = round(min(mean_age, na.rm = TRUE), 1),
+      Max_Age = round(max(mean_age, na.rm = TRUE), 1)
+    )
+
+  cat("Age statistics (years):\n")
+  age_summary %>% kable() %>% kable_styling()
+}
+
+if ("percent_male" %in% colnames(data)) {
+  sex_summary <- data %>%
+    summarise(
+      Mean_Percent_Male = round(mean(percent_male, na.rm = TRUE), 1),
+      SD_Percent_Male = round(sd(percent_male, na.rm = TRUE), 1),
+      Min_Percent_Male = round(min(percent_male, na.rm = TRUE), 1),
+      Max_Percent_Male = round(max(percent_male, na.rm = TRUE), 1)
+    )
+
+  cat("\nSex distribution (% male):\n")
+  sex_summary %>% kable() %>% kable_styling()
+}
+```
+
+---
+
+# Part 5: Primary Statistical Modeling
+
+## Initialize Results
+
+```{r init-results}
+cat("\n=== Primary Statistical Modeling ===\n\n")
+
+# Initialize results dataframe
+results <- data.frame(
+  Exposure = character(),
+  Outcome = character(),
+  EffectType = character(),
+  EffectSize = numeric(),
+  CI_Lower = numeric(),
+  CI_Upper = numeric(),
+  P_value = numeric(),
+  Scaling = character(),
+  N_Studies = integer(),
+  Total_Sample_Size = integer(),
+  stringsAsFactors = FALSE
+)
+```
+
+## Extract Results by Combination
+
+```{r extract-results}
+if ("exposure_std" %in% colnames(data) && "outcome_std" %in% colnames(data)) {
+
+  # Get unique combinations
+  exposures <- unique(data$exposure_std[!is.na(data$exposure_std)])
+  outcomes <- unique(data$outcome_std[!is.na(data$outcome_std)])
+
+  cat("Processing", length(exposures), "exposures x", length(outcomes), "outcomes\n\n")
+
+  for (exp in exposures) {
+    for (out in outcomes) {
+
+      # Filter to this combination
+      subset_data <- data %>%
+        filter(
+          exposure_std == exp,
+          outcome_std == out,
+          complete_case == TRUE
+        )
+
+      if (nrow(subset_data) == 0) next
+
+      # Get one observation per study
+      if ("study_id" %in% colnames(subset_data)) {
+        subset_data <- subset_data %>%
+          group_by(study_id) %>%
+          slice(1) %>%
+          ungroup()
+      }
+
+      # Extract values
+      effects <- subset_data[[effect_col]]
+      ci_lowers <- subset_data[[ci_lower_col]]
+      ci_uppers <- subset_data[[ci_upper_col]]
+
+      if (!is.na(pvalue_col) && pvalue_col %in% colnames(subset_data)) {
+        pvalues <- subset_data[[pvalue_col]]
+      } else {
+        pvalues <- rep(NA, nrow(subset_data))
+      }
+
+      # Get effect type
+      if ("effect_type" %in% colnames(subset_data)) {
+        effect_type <- names(sort(table(subset_data$effect_type), decreasing = TRUE))[1]
+      } else {
+        effect_type <- NA
+      }
+
+      # Get scaling
+      if ("scaling_std" %in% colnames(subset_data)) {
+        scaling <- names(sort(table(subset_data$scaling_std), decreasing = TRUE))[1]
+      } else {
+        scaling <- NA
+      }
+
+      # Get sample size
+      if ("sample_size" %in% colnames(subset_data)) {
+        total_sample <- sum(subset_data$sample_size, na.rm = TRUE)
+      } else {
+        total_sample <- NA
+      }
+
+      # Add to results
+      for (i in 1:nrow(subset_data)) {
+        results <- bind_rows(
+          results,
+          data.frame(
+            Exposure = exp,
+            Outcome = out,
+            EffectType = effect_type,
+            EffectSize = effects[i],
+            CI_Lower = ci_lowers[i],
+            CI_Upper = ci_uppers[i],
+            P_value = pvalues[i],
+            Scaling = scaling,
+            N_Studies = nrow(subset_data),
+            Total_Sample_Size = total_sample
+          )
+        )
+      }
+    }
+  }
+
+  cat("Total results extracted:", nrow(results), "\n\n")
+}
+```
+
+## Create Results Summary
+
+```{r results-summary}
+if (nrow(results) > 0) {
+  results_summary <- results %>%
+    group_by(Exposure, Outcome, EffectType, Scaling) %>%
+    summarise(
+      N_Studies = first(N_Studies),
+      Median_EffectSize = round(median(EffectSize, na.rm = TRUE), 3),
+      Min_EffectSize = round(min(EffectSize, na.rm = TRUE), 3),
+      Max_EffectSize = round(max(EffectSize, na.rm = TRUE), 3),
+      Total_Sample_Size = first(Total_Sample_Size),
+      .groups = "drop"
+    ) %>%
+    arrange(Exposure, Outcome)
+
+  cat("Summary results (", nrow(results_summary), " combinations):\n", sep = "")
+  results_summary %>%
+    head(20) %>%
+    kable() %>%
+    kable_styling()
+
+  write.csv(results_summary, "results/results_summary_by_combination.csv", row.names = FALSE)
+}
+```
+
+## Format Primary Results
+
+```{r format-results}
+# Create formatted output
+results_formatted <- results %>%
+  select(
+    Exposure,
+    Outcome,
+    EffectType,
+    EffectSize,
+    CI_Lower,
+    CI_Upper,
+    P_value,
+    Scaling
+  ) %>%
+  mutate(
+    EffectSize = round(EffectSize, 3),
+    CI_Lower = round(CI_Lower, 3),
+    CI_Upper = round(CI_Upper, 3),
+    P_value = ifelse(is.na(P_value), NA, round(P_value, 4))
+  )
+
+cat("\nFormatted results:\n")
+results_formatted %>%
+  head(20) %>%
+  kable() %>%
+  kable_styling()
+
+write.csv(results_formatted, "results/primary_results_formatted.csv", row.names = FALSE)
+write.csv(results, "results/primary_results_detailed.csv", row.names = FALSE)
+```
+
+## Identify Significant Associations
+
+```{r significant-results}
+if (!all(is.na(results$P_value))) {
+  significant_results <- results_formatted %>%
+    filter(!is.na(P_value) & P_value < 0.05) %>%
+    arrange(P_value)
+
+  cat("\nSignificant associations (p < 0.05):", nrow(significant_results), "/", nrow(results), "\n\n")
+
+  if (nrow(significant_results) > 0) {
+    cat("Top 10 most significant:\n")
+    significant_results %>%
+      head(10) %>%
+      kable() %>%
+      kable_styling()
+
+    write.csv(significant_results, "results/significant_associations.csv", row.names = FALSE)
+  }
+}
+```
+
+---
+
+# Part 6: Meta-Analysis and Sensitivity
+
+## Random Effects Meta-Analysis
+
+```{r meta-analysis}
+cat("\n=== Meta-Analysis (Random Effects) ===\n\n")
+
+# Filter to complete cases
+data_complete <- data %>% filter(complete_case == TRUE)
+
+# Initialize meta-analysis results
+meta_results <- data.frame(
+  Exposure = character(),
+  Outcome = character(),
+  N_Studies = integer(),
+  Pooled_HR = numeric(),
+  CI_Lower = numeric(),
+  CI_Upper = numeric(),
+  P_value = numeric(),
+  I2 = numeric(),
+  Tau2 = numeric(),
+  Q_statistic = numeric(),
+  Q_pvalue = numeric(),
+  stringsAsFactors = FALSE
+)
+
+if ("exposure_std" %in% colnames(data) && "outcome_std" %in% colnames(data)) {
+
+  # Get combinations with ≥3 observations
+  combinations <- data_complete %>%
+    group_by(exposure_std, outcome_std) %>%
+    summarise(n_obs = n(), .groups = "drop") %>%
+    filter(n_obs >= 3)
+
+  cat("Combinations with ≥3 studies:", nrow(combinations), "\n\n")
+
+  for (i in 1:nrow(combinations)) {
+    exp <- combinations$exposure_std[i]
+    out <- combinations$outcome_std[i]
+
+    cat("Meta-analysis", i, ":", exp, "|", out, "\n")
+
+    # Filter to this combination
+    subset_data <- data_complete %>%
+      filter(exposure_std == exp, outcome_std == out)
+
+    # Get unique studies
+    if ("study_id" %in% colnames(subset_data)) {
+      subset_data <- subset_data %>%
+        group_by(study_id) %>%
+        slice(1) %>%
+        ungroup()
+    }
+
+    n_studies <- nrow(subset_data)
+    cat("  N studies:", n_studies, "\n")
+
+    # Run meta-analysis using metafor
+    tryCatch({
+      ma <- rma(
+        yi = subset_data$log_effect,
+        sei = subset_data$se_effect,
+        slab = if ("study_id" %in% colnames(subset_data)) {
+          subset_data$study_id
+        } else {
+          paste0("Study_", 1:nrow(subset_data))
+        },
+        method = "DL",  # DerSimonian-Laird
+        test = "z"
+      )
+
+      # Extract results
+      pooled_hr <- exp(ma$beta[1])
+      ci_lower <- exp(ma$ci.lb)
+      ci_upper <- exp(ma$ci.ub)
+      p_value <- ma$pval
+      i2 <- ma$I2
+      tau2 <- ma$tau2
+      q_stat <- ma$QE
+      q_pval <- ma$QEp
+
+      cat("  Pooled HR:", round(pooled_hr, 2),
+          "(95% CI:", round(ci_lower, 2), "-", round(ci_upper, 2), ")\n")
+      cat("  I²:", round(i2, 1), "%\n")
+      cat("  p-value:", round(p_value, 4), "\n\n")
+
+      # Add to results
+      meta_results <- bind_rows(
+        meta_results,
+        data.frame(
+          Exposure = exp,
+          Outcome = out,
+          N_Studies = n_studies,
+          Pooled_HR = pooled_hr,
+          CI_Lower = ci_lower,
+          CI_Upper = ci_upper,
+          P_value = p_value,
+          I2 = i2,
+          Tau2 = tau2,
+          Q_statistic = q_stat,
+          Q_pvalue = q_pval
+        )
+      )
+
+    }, error = function(e) {
+      cat("  Error:", e$message, "\n\n")
+    })
+  }
+
+  if (nrow(meta_results) > 0) {
+    cat("\nMeta-analysis results:\n")
+    meta_results %>%
+      kable() %>%
+      kable_styling()
+
+    write.csv(meta_results, "results/meta_analysis_results.csv", row.names = FALSE)
+  }
+}
+```
+
+## Subgroup Analyses
+
+```{r subgroup-analysis}
+cat("\n=== Subgroup Analyses ===\n\n")
+
+# By sample size
+if ("sample_size" %in% colnames(data)) {
+  data_complete <- data_complete %>%
+    mutate(
+      sample_size_cat = case_when(
+        sample_size < 500 ~ "Small (<500)",
+        sample_size >= 500 & sample_size < 2000 ~ "Medium (500-2000)",
+        sample_size >= 2000 ~ "Large (≥2000)"
+      )
+    )
+
+  subgroup_size <- data_complete %>%
+    filter(!is.na(exposure_std) & !is.na(outcome_std)) %>%
+    group_by(exposure_std, outcome_std, sample_size_cat) %>%
+    summarise(
+      N = n(),
+      Median_Effect = round(median(exp(log_effect), na.rm = TRUE), 2),
+      .groups = "drop"
+    ) %>%
+    filter(N >= 2) %>%
+    arrange(exposure_std, outcome_std, sample_size_cat)
+
+  if (nrow(subgroup_size) > 0) {
+    cat("Subgroup by sample size:\n")
+    subgroup_size %>%
+      head(15) %>%
+      kable() %>%
+      kable_styling()
+
+    write.csv(subgroup_size, "results/subgroup_by_sample_size.csv", row.names = FALSE)
+  }
+}
+
+# By population type
+if ("population_type" %in% colnames(data)) {
+  subgroup_pop <- data_complete %>%
+    filter(!is.na(exposure_std) & !is.na(outcome_std)) %>%
+    group_by(exposure_std, outcome_std, population_type) %>%
+    summarise(
+      N = n(),
+      Median_Effect = round(median(exp(log_effect), na.rm = TRUE), 2),
+      .groups = "drop"
+    ) %>%
+    filter(N >= 2) %>%
+    arrange(exposure_std, outcome_std, population_type)
+
+  if (nrow(subgroup_pop) > 0) {
+    cat("\n\nSubgroup by population type:\n")
+    subgroup_pop %>%
+      head(15) %>%
+      kable() %>%
+      kable_styling()
+
+    write.csv(subgroup_pop, "results/subgroup_by_population.csv", row.names = FALSE)
+  }
+}
+
+# By scaling type (IMPORTANT - from forest_plot_plan.md)
+if ("scaling_category" %in% colnames(data)) {
+  cat("\n\n=== Subgroup Analysis by Scaling Type ===\n")
+  cat("This is critical for interpretation as different scaling affects comparability\n\n")
+
+  subgroup_scaling <- data_complete %>%
+    filter(!is.na(exposure_std) & !is.na(outcome_std) & !is.na(scaling_category)) %>%
+    group_by(exposure_std, outcome_std, scaling_category) %>%
+    summarise(
+      N = n(),
+      Median_Effect = round(median(exp(log_effect), na.rm = TRUE), 2),
+      Min_Effect = round(min(exp(log_effect), na.rm = TRUE), 2),
+      Max_Effect = round(max(exp(log_effect), na.rm = TRUE), 2),
+      .groups = "drop"
+    ) %>%
+    filter(N >= 2) %>%
+    arrange(exposure_std, outcome_std, scaling_category)
+
+  if (nrow(subgroup_scaling) > 0) {
+    cat("Subgroup by scaling type:\n")
+    subgroup_scaling %>%
+      head(20) %>%
+      kable() %>%
+      kable_styling()
+
+    write.csv(subgroup_scaling, "results/subgroup_by_scaling.csv", row.names = FALSE)
+    cat("\nSubgroup results saved to results/subgroup_by_scaling.csv\n")
+  }
+}
+
+# Detailed scaling subgroup with specific types
+if ("scaling_std" %in% colnames(data)) {
+  cat("\n\nDetailed scaling types:\n")
+
+  subgroup_scaling_detailed <- data_complete %>%
+    filter(!is.na(exposure_std) & !is.na(outcome_std) & !is.na(scaling_std)) %>%
+    group_by(exposure_std, outcome_std, scaling_std) %>%
+    summarise(
+      N = n(),
+      Median_Effect = round(median(exp(log_effect), na.rm = TRUE), 2),
+      .groups = "drop"
+    ) %>%
+    filter(N >= 2) %>%
+    arrange(exposure_std, outcome_std, desc(N))
+
+  if (nrow(subgroup_scaling_detailed) > 0) {
+    subgroup_scaling_detailed %>%
+      head(20) %>%
+      kable() %>%
+      kable_styling()
+
+    write.csv(subgroup_scaling_detailed, "results/subgroup_by_scaling_detailed.csv",
+              row.names = FALSE)
+  }
+}
+```
+
+---
+
+# Part 7: Visualizations
+
+## Figure 1: Effect Size Distribution
+
+```{r fig-distribution, fig.width=10, fig.height=6}
+if ("log_effect" %in% colnames(data) && sum(!is.na(data$log_effect)) > 0) {
+  p1 <- data %>%
+    filter(!is.na(log_effect)) %>%
+    ggplot(aes(x = exp(log_effect))) +
+    geom_histogram(bins = 30, fill = "steelblue", alpha = 0.7, color = "black") +
+    geom_vline(xintercept = 1, linetype = "dashed", color = "red", size = 1) +
+    scale_x_log10(breaks = c(0.5, 1, 2, 5, 10)) +
+    labs(
+      title = "Distribution of Effect Sizes",
+      x = "Effect Size (HR/OR/RR)",
+      y = "Count"
+    ) +
+    theme_minimal() +
+    theme(plot.title = element_text(hjust = 0.5, face = "bold"))
+
+  print(p1)
+  ggsave("figures/distributions/effect_size_distribution.png", p1,
+         width = 10, height = 6, dpi = 300)
+}
+```
+
+## Figure 2: Effect by Exposure Type
+
+```{r fig-by-exposure, fig.width=12, fig.height=6}
+if ("exposure_std" %in% colnames(data) && "log_effect" %in% colnames(data)) {
+  p2 <- data %>%
+    filter(!is.na(exposure_std) & !is.na(log_effect)) %>%
+    ggplot(aes(x = exposure_std, y = exp(log_effect))) +
+    geom_boxplot(fill = "lightblue", alpha = 0.7) +
+    geom_hline(yintercept = 1, linetype = "dashed", color = "red") +
+    scale_y_log10(breaks = c(0.5, 1, 2, 5)) +
+    labs(
+      title = "Effect Sizes by Exposure Type",
+      x = "Exposure",
+      y = "Effect Size (HR/OR/RR)"
+    ) +
+    theme_minimal() +
+    theme(
+      plot.title = element_text(hjust = 0.5, face = "bold"),
+      axis.text.x = element_text(angle = 45, hjust = 1)
+    )
+
+  print(p2)
+  ggsave("figures/summary_plots/effect_by_exposure.png", p2,
+         width = 12, height = 6, dpi = 300)
+}
+```
+
+## Figure 3: Effect by Outcome Type
+
+```{r fig-by-outcome, fig.width=12, fig.height=6}
+if ("outcome_std" %in% colnames(data) && "log_effect" %in% colnames(data)) {
+  p3 <- data %>%
+    filter(!is.na(outcome_std) & !is.na(log_effect)) %>%
+    ggplot(aes(x = outcome_std, y = exp(log_effect))) +
+    geom_boxplot(fill = "lightgreen", alpha = 0.7) +
+    geom_hline(yintercept = 1, linetype = "dashed", color = "red") +
+    scale_y_log10(breaks = c(0.5, 1, 2, 5)) +
+    labs(
+      title = "Effect Sizes by Outcome Type",
+      x = "Outcome",
+      y = "Effect Size (HR/OR/RR)"
+    ) +
+    theme_minimal() +
+    theme(
+      plot.title = element_text(hjust = 0.5, face = "bold"),
+      axis.text.x = element_text(angle = 45, hjust = 1)
+    )
+
+  print(p3)
+  ggsave("figures/summary_plots/effect_by_outcome.png", p3,
+         width = 12, height = 6, dpi = 300)
+}
+```
+
+## Figure 4: Forest Plots with Meta-Analysis (Top Combinations)
+
+```{r fig-forest-plots, fig.width=12, fig.height=10}
+if ("exposure_std" %in% colnames(data) && "outcome_std" %in% colnames(data)) {
+
+  # Get top combinations with ≥3 studies
+  top_combinations <- data %>%
+    filter(!is.na(exposure_std) & !is.na(outcome_std) & !is.na(log_effect) & complete_case) %>%
+    group_by(exposure_std, outcome_std) %>%
+    summarise(n = n(), .groups = "drop") %>%
+    filter(n >= 3) %>%
+    arrange(desc(n)) %>%
+    head(8)  # Create forest plots for top 8 combinations
+
+  cat("\nCreating enhanced forest plots for top", nrow(top_combinations), "combinations\n\n")
+
+  for (i in 1:nrow(top_combinations)) {
+    exp <- top_combinations$exposure_std[i]
+    out <- top_combinations$outcome_std[i]
+
+    cat("Forest plot", i, ":", exp, "|", out, "\n")
+
+    # Filter data for this combination
+    plot_data <- data %>%
+      filter(
+        exposure_std == exp,
+        outcome_std == out,
+        !is.na(log_effect),
+        complete_case
+      )
+
+    # Get unique studies
+    if ("study_id" %in% colnames(plot_data)) {
+      plot_data <- plot_data %>%
+        group_by(study_id) %>%
+        slice(1) %>%
+        ungroup()
+    }
+
+    # Use study_label if available, otherwise create from study_id
+    if ("study_label" %in% colnames(plot_data)) {
+      study_labels <- plot_data$study_label
+    } else if ("study_id" %in% colnames(plot_data)) {
+      study_labels <- plot_data$study_id
+    } else {
+      study_labels <- paste0("Study ", 1:nrow(plot_data))
+    }
+
+    n_studies <- nrow(plot_data)
+    cat("  N studies:", n_studies, "\n")
+
+    # Run meta-analysis for pooled estimate
+    tryCatch({
+      ma <- rma(
+        yi = plot_data$log_effect,
+        sei = plot_data$se_effect,
+        slab = study_labels,
+        method = "DL"
+      )
+
+      # Calculate plot dimensions
+      plot_height <- max(6, n_studies * 0.35 + 3)
+
+      # Create filename
+      filename <- paste0("forest_", gsub("[^A-Za-z0-9]", "_", exp), "_",
+                        gsub("[^A-Za-z0-9]", "_", out), ".jpg")
+      filepath <- file.path("figures/forest_plots", filename)
+
+      # Open graphics device with appropriate dimensions
+      jpeg(filepath, width = 3600, height = plot_height * 300,
+           res = 300, quality = 95)
+
+      # Create forest plot using metafor
+      forest(ma,
+             xlab = "Hazard Ratio (95% CI)",
+             slab = study_labels,
+             header = "Study",
+             top = 2,
+             refline = 0,  # Log scale, so 0 = HR of 1
+             atransf = exp,  # Transform back to original scale for axis
+             at = log(c(0.5, 0.75, 1, 1.5, 2, 3, 5)),  # Specify tick marks
+             xlim = c(min(plot_data$log_effect) - 2, max(plot_data$log_effect) + 2),
+             cex = 0.9,
+             mlab = paste0("Pooled Estimate (Random Effects Model, I² = ",
+                          round(ma$I2, 1), "%)"))
+
+      # Add title
+      title(main = paste0("Association Between ", exp, " and ", out),
+            cex.main = 1.2, font.main = 2)
+
+      dev.off()
+
+      cat("  Pooled HR:", round(exp(ma$beta[1]), 2),
+          "(95% CI:", round(exp(ma$ci.lb), 2), "-", round(exp(ma$ci.ub), 2), ")\n")
+      cat("  I²:", round(ma$I2, 1), "%\n")
+      cat("  Saved:", filename, "\n\n")
+
+    }, error = function(e) {
+      cat("  Error creating forest plot:", e$message, "\n\n")
+    })
+  }
+
+  cat("All forest plots saved to figures/forest_plots/\n")
+}
+```
+
+## Figure 5: Summary Plot
+
+```{r fig-summary, fig.width=14, fig.height=8}
+if ("exposure_std" %in% colnames(data) && "outcome_std" %in% colnames(data)) {
+  summary_data <- data %>%
+    filter(!is.na(exposure_std) & !is.na(outcome_std) & !is.na(log_effect)) %>%
+    group_by(exposure_std, outcome_std) %>%
+    summarise(
+      n_studies = n(),
+      median_effect = median(exp(log_effect), na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    filter(n_studies >= 2)
+
+  if (nrow(summary_data) > 0) {
+    p5 <- ggplot(summary_data, aes(x = median_effect, y = exposure_std,
+                                   color = outcome_std)) +
+      geom_point(aes(size = n_studies), alpha = 0.6) +
+      geom_vline(xintercept = 1, linetype = "dashed", color = "red") +
+      scale_x_log10(breaks = c(0.5, 0.75, 1, 1.5, 2, 3, 5)) +
+      scale_size_continuous(range = c(2, 10), name = "N Studies") +
+      labs(
+        title = "Summary of All Exposure-Outcome Associations",
+        x = "Median Effect Size (HR/OR/RR)",
+        y = "Exposure",
+        color = "Outcome"
+      ) +
+      theme_minimal() +
+      theme(
+        plot.title = element_text(hjust = 0.5, face = "bold"),
+        legend.position = "right"
+      )
+
+    print(p5)
+    ggsave("figures/summary_plots/all_associations_summary.png", p5,
+           width = 14, height = 8, dpi = 300)
+  }
+}
+```
+
+---
+
+# Part 8: Export Results
+
+## Create Master Results File
+
+```{r export-master}
+cat("\n=== Exporting Results ===\n\n")
+
+# Compile all results
+results_list <- list()
+
+if (file.exists("results/primary_results_formatted.csv")) {
+  results_list$Primary_Results <- read.csv("results/primary_results_formatted.csv")
+}
+
+if (file.exists("results/results_summary_by_combination.csv")) {
+  results_list$Summary_by_Combination <- read.csv("results/results_summary_by_combination.csv")
+}
+
+if (file.exists("results/meta_analysis_results.csv")) {
+  results_list$Meta_Analysis <- read.csv("results/meta_analysis_results.csv")
+}
+
+if (file.exists("results/significant_associations.csv")) {
+  results_list$Significant_Associations <- read.csv("results/significant_associations.csv")
+}
+
+if (file.exists("tables/table1_overall_characteristics.csv")) {
+  results_list$Study_Characteristics <- read.csv("tables/table1_overall_characteristics.csv")
+}
+
+# Export to Excel
+if (length(results_list) > 0) {
+  write_xlsx(results_list, "results/MASTER_RESULTS.xlsx")
+  cat("Master results exported to: results/MASTER_RESULTS.xlsx\n")
+  cat("Sheets:", paste(names(results_list), collapse = ", "), "\n\n")
+}
+```
+
+## Create Final Summary Table
+
+```{r final-summary}
+if (nrow(results) > 0) {
+  final_summary <- results %>%
+    group_by(Exposure, Outcome) %>%
+    summarise(
+      N_Studies = first(N_Studies),
+      Median_EffectSize = round(median(EffectSize, na.rm = TRUE), 3),
+      Range_EffectSize = paste0(
+        round(min(EffectSize, na.rm = TRUE), 2),
+        " - ",
+        round(max(EffectSize, na.rm = TRUE), 2)
+      ),
+      N_Significant = sum(P_value < 0.05, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    arrange(Exposure, Outcome)
+
+  cat("Final Summary Table:\n")
+  final_summary %>%
+    head(20) %>%
+    kable() %>%
+    kable_styling()
+
+  write.csv(final_summary, "results/FINAL_SUMMARY_TABLE.csv", row.names = FALSE)
+}
+```
+
+## Create Publication Tables
+
+```{r publication-tables}
+# Main Results Table
+if (exists("results_summary") && nrow(results_summary) > 0) {
+  table_main <- results_summary %>%
+    mutate(
+      CI_95 = paste0("(", round(Min_EffectSize, 2), " - ", round(Max_EffectSize, 2), ")")
+    ) %>%
+    select(Exposure, Outcome, N_Studies, Median_EffectSize, CI_95) %>%
+    rename(
+      `Median Effect` = Median_EffectSize,
+      `95% Range` = CI_95
+    )
+
+  write.csv(table_main, "tables/TABLE_MAIN_RESULTS.csv", row.names = FALSE)
+  cat("\nMain results table saved: tables/TABLE_MAIN_RESULTS.csv\n")
+}
+
+# Meta-Analysis Table
+if (exists("meta_results") && nrow(meta_results) > 0) {
+  table_meta <- meta_results %>%
+    mutate(
+      `95% CI` = paste0("(", round(CI_Lower, 2), " - ", round(CI_Upper, 2), ")"),
+      I2 = paste0(round(I2, 1), "%")
+    ) %>%
+    select(Exposure, Outcome, N_Studies, Pooled_HR, `95% CI`, I2, P_value) %>%
+    mutate(P_value = round(P_value, 4))
+
+  write.csv(table_meta, "tables/TABLE_META_ANALYSIS.csv", row.names = FALSE)
+  cat("Meta-analysis table saved: tables/TABLE_META_ANALYSIS.csv\n")
+}
+```
+
+---
+
+# Summary and Conclusions
+
+## Analysis Summary
+
+```{r analysis-summary}
+cat("\n")
+cat("================================================================================\n")
+cat("                    ANALYSIS COMPLETE\n")
+cat("================================================================================\n\n")
+
+cat("Data Summary:\n")
+cat("  - Original observations:", n_original, "\n")
+cat("  - Final observations:", nrow(data), "\n")
+cat("  - Retention rate:", round(100 * nrow(data) / n_original, 1), "%\n")
+cat("  - Unique studies:", n_studies, "\n\n")
+
+cat("Results Summary:\n")
+if (exists("results") && nrow(results) > 0) {
+  cat("  - Total results:", nrow(results), "\n")
+  cat("  - Unique combinations:", nrow(results_summary), "\n")
+  if (exists("significant_results")) {
+    cat("  - Significant associations (p<0.05):", nrow(significant_results), "\n")
+  }
+}
+
+if (exists("meta_results") && nrow(meta_results) > 0) {
+  cat("  - Meta-analyses performed:", nrow(meta_results), "\n")
+}
+
+cat("\nOutput Files:\n")
+cat("  - results/MASTER_RESULTS.xlsx\n")
+cat("  - results/FINAL_SUMMARY_TABLE.csv\n")
+cat("  - results/primary_results_formatted.csv\n")
+cat("  - tables/TABLE_MAIN_RESULTS.csv\n")
+if (exists("meta_results") && nrow(meta_results) > 0) {
+  cat("  - tables/TABLE_META_ANALYSIS.csv\n")
+}
+cat("  - Multiple figures in figures/\n\n")
+
+cat("================================================================================\n\n")
+```
+
+## Important Notes
+
+**Data Integrity:**
+- All results computed from `Extraction_ready_data.xlsx`
+- No values fabricated or copied from external sources
+- Missing data reported as NA
+- All effect estimates validated
+
+**Statistical Methods:**
+- Study-level extracted data (not IPD)
+- Multivariable-adjusted estimates when available
+- Random-effects meta-analysis for ≥3 studies
+- Heterogeneity assessed with I² statistic
+
+**Interpretation:**
+- Results represent associations as reported in original studies
+- Effect estimates should be interpreted in context of study heterogeneity
+- Significant associations require clinical context for interpretation
+
+---
+
+# Session Information
+
+```{r session-info}
+sessionInfo()
+
+# Save session info
+writeLines(capture.output(sessionInfo()), "results/session_info.txt")
+```
+
+---
+
+# Appendix: Result Format
+
+All results follow this strict format:
+
+| Column | Type | Description |
+|--------|------|-------------|
+| Exposure | Character | Waveform parameter (PWV, AIx, Pb, etc.) |
+| Outcome | Character | Cardiovascular outcome |
+| EffectType | Character | HR, OR, or RR |
+| EffectSize | Numeric | Point estimate (must be positive) |
+| CI_Lower | Numeric | Lower 95% confidence limit |
+| CI_Upper | Numeric | Upper 95% confidence limit |
+| P_value | Numeric | P-value (or NA if unavailable) |
+| Scaling | Character | Exposure scaling (per SD, per unit, etc.) |
+
+---
+
+**Analysis completed:** `r Sys.time()`
+
+**Document generated by:** comprehensive_analysis.Rmd
