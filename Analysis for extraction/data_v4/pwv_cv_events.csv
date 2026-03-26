@@ -1,0 +1,14 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+6,Identification of Distinct Arterial Waveform Clusters and a Longitudinal Evaluation of Their Clinical Usefulness, 10.1161/HYPERTENSIONAHA.119.12625 ,Pulse wave velocity,PWV,Cardiovascular events,CV_events,HR,1.83,1.43,2.33,NA,per SD increase,4253,55.2,55.2,65,Analaysis of RCT (Vit D supplementation),community,"Omron T9P oscillometric device; BP+ device (Uscom, Sydney, Australia) for suprasystolic oscillometry",Brachial,Age; Sex; Race/ethnicity; BMI; Height; Smoking status; Diabetes; Antihypertensive medication use; total:HDL cholesterol ratio; 2013 New Zealand Deprivation Index 
+12,Cardiovascular magnetic resonance measures of aortic stiffness in asymptomatic patients with type 2 diabetes: association with glycaemic control and clinical outcomes,10.1186/s12933-018-0681-4,Pulse wave velocity,PWV,CVD events,CV_events,HR,1.07,0.90,1.26,0.45,continuous,94,28.8,81,61,Prospective cohort study,community,Dinamap; phase-contrast velocity encoded images; foot-foot delay method,Brachial,"Age; Sex; Body mass index or weight; Smoking status; Diabetes; Hypertension; Lipids (cholesterol, triglycerides); Renal function (eGFR or creatinine); Blood pressure; Antihypertensive medication use; Lipid-lowering medication use; Biomarkers (e.g. CRP, Aldosterone)"
+27,Integrated central blood pressure-aortic stiffness risk score for cardiovascular risk stratification in chronic kidney disease,10.1556/2060.105.2018.4.29,PWV,PWV,CV events and CV mortality,CV_events,HR,1.227,0.865,1.740,0.253,per SD increase,100,67.6,48,66.00,Retrospective cohort study,clinic,tonometric method; PulsePen device,Carotid-Femoral; ,"Age;
+Sex;
+Body mass index;
+Smoking status;
+Diabetes;
+Lipids cholesterol;
+Renal function (eGFR or creatinine);
+Blood pressure;
+Cardiovascular disease history;"
+48,Aortic Stiffness and Central Wave Reflections Predict Outcome in Renal Transplant Recipients,10.1161/HYPERTENSIONAHA.111.176594,PWV,PWV,Fatal and nonfatal CV events,CV_events,HR,1.349,1.104,1.649,0.003,per SD increase,512,60,54.0,53.3,Prospective cohort study,hospital,applanation tonometry; SphygmoCor software; carotid–femoral PWV,Carotid-femoral; Radial (for central waveforms),Age; Sex; CRP
+53,Excessive wave reflections on admission predict post-discharge events in patients hospitalized due to acute heart failure,10.1093/eurjhf/hfs124,PWV,PWV,CV events,CV_events,HR,1.23,0.93,1.63,0.148,per SD increase,120,19.8,83.3,72,Prospective cohort study,hospital,VP-2000; oscillometric and arterial tonometric techniques,Carotid; Carotid-femoral,Age; Renal function (eGFR); Haemoglobin; Biomarkers (NT-proBNP)

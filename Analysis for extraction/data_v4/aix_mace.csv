@@ -1,0 +1,15 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+41,Central Haemodynamics and Prediction of Cardiovascular Events in Patients With Erectile Dysfunction,10.1093/ajh/hpw150,Augmentation index,AIx,MACE,MACE,RR,1.191,1.056,1.372,0.01,per 10% absolute increase,398,78,100,56,Prospective cohort study,hospital,applanation tonometry; SphygmoCor,Radial; Aortic (derived from radial),Age; Heart rate; Lipids (cholesterol); Smoking status; peripheral blood pressure
+42,Prediction of Cardiovascular Events by Pulse Waveform Parameters: Analysis of CARTaGENE,10.1161/JAHA.122.026603,- Augmentation index at 75 beats per minute,AIx,MACE,MACE,HR,1.05,1.00,1.11,0.061,per SD increase,"17,561",121.2,49.0,53,Prospective cohort study,Community,SphygmoCor; radial applanation tonometry,Radial; Aortic (derived from radial),"Age; Sex; Race/ethnicity; Height; Weight; Smoking status; Diabetes; Lipids (cholesterol, triglycerides); Renal function (eGFR or creatinine); Heart rate; Antihypertensive medication use; Lipid-lowering medication use; Cardiovascular disease history; Systolic blood pressure"
+50,Aortic pressure augmentation predicts adverse cardiovascular events in patients with established coronary artery disease,10.1161/01.HYP.0000165025.16381.44,Augmentation Index,AIx,Major Adverse Cardiovascular Events,MACE,HR,1.28,1.09,1.50,0.003,per 10% increase,297,39.53,100,63.8,Prospective cohort study,hospital,low-compliance fluid-filled catheter; manual waveform analysis,Aortic,"Pulse pressure;
+Mean arterial pressure;
+Heart rate;
+Ejection fraction;
+Age;
+Height;
+ACEi;
+Beta-blocker;
+Statins;
+HDL;
+LDL;"
+61,Radial Artery Tonometry is Associated With Major Adverse Cardiac Events in Patients With Peripheral Artery Disease,10.1016/j.jss.2018.09.088,Peripheral AIX,AIx,MACE,MACE,HR,1.70,1.10,2.62,.02,per 10-unit increase,72,34,96,69.4,Prospective cohort study,clinic,applanation tonometry; SphygmoCor,Radial,Age; Coronary artery disease; Rutherford category

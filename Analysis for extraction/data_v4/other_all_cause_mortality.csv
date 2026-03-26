@@ -1,0 +1,49 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+3,Novel Measures of Arterial Hemodynamics and Wave Reflections Associated With Clinical Outcomes in Patients With Heart Failure,10.1161/JAHA.122.027666,RWTT,Other,Death,All_cause_mortality,HR,1.67,1.03,2.7,NA,per SD increase,69,24,51,54.6,Prospective cohort study,"Clinic (for HFrEF participants), Community/Research (for control participants)",SphygmoCor; applanation tonometry; pulse wave analysis (PWA); pressure-flow analyses using MATLAB; pulsed wave Doppler,Radial; Carotid-Femoral; Aortic (derived from radial),"Age;
+Sex;
+Race/ethnicity;
+Blood pressure (SBP);
+Renal function (creatinine);
+Heart failure history;
+Biomarkers (BNP);
+Socioeconomic factors;
+Smoking status;
+Diabetes;
+Chronic obstructive pulmonary disease;
+Duration of HF diagnosis;
+Guideline-directed medical therapy use"
+3,Novel Measures of Arterial Hemodynamics and Wave Reflections Associated With Clinical Outcomes in Patients With Heart Failure,10.1161/JAHA.122.027666,WPE/QZc,Other,Death,All_cause_mortality,HR,1.37,0.94,1.98,NA,per SD increase,69,24,51,54.6,Prospective cohort study,"Clinic (for HFrEF participants), Community/Research (for control participants)",SphygmoCor; applanation tonometry; pulse wave analysis (PWA); pressure-flow analyses using MATLAB; pulsed wave Doppler,Radial; Carotid-Femoral; Aortic (derived from radial),"Age;
+Sex;
+Race/ethnicity;
+Blood pressure (SBP);
+Renal function (creatinine);
+Heart failure history;
+Biomarkers (BNP);
+Socioeconomic factors;
+Smoking status;
+Diabetes;
+Chronic obstructive pulmonary disease;
+Duration of HF diagnosis;
+Guideline-directed medical therapy use"
+3,Novel Measures of Arterial Hemodynamics and Wave Reflections Associated With Clinical Outcomes in Patients With Heart Failure,10.1161/JAHA.122.027666,QZc,Other,Death,All_cause_mortality,HR,0.76,0.48,1.18,NA,per SD increase,69,24,51,54.6,Prospective cohort study,"Clinic (for HFrEF participants), Community/Research (for control participants)",SphygmoCor; applanation tonometry; pulse wave analysis (PWA); pressure-flow analyses using MATLAB; pulsed wave Doppler,Radial; Carotid-Femoral; Aortic (derived from radial),"Age;
+Sex;
+Race/ethnicity;
+Blood pressure (SBP);
+Renal function (creatinine);
+Heart failure history;
+Biomarkers (BNP);
+Socioeconomic factors;
+Smoking status;
+Diabetes;
+Chronic obstructive pulmonary disease;
+Duration of HF diagnosis;
+Guideline-directed medical therapy use"
+17,Upstroke Time as a Novel Predictor of Mortality in Patients with Chronic Kidney Disease,10.3390/diagnostics10060422,Upstroke time,Other,All-cause mortality,All_cause_mortality,HR,1.009,1.004,1.013,<0.001,per unit increase,472,91,51.3,66.8,Prospective cohort study,hospital,Colin VP-1000,Ankle,"- Age
+- Cardiovascular disease history (coronary artery disease)
+- Heart failure history (congestive heart failure)
+- Renal function (eGFR)
+- Cerebrovascular disease"
+20,Relationship between percentage of mean arterial pressure at the ankle and mortality in participants with normal ankle-brachial index: an observational study,10.1136/bmjopen-2015-010540,%MAP,Other,All-cause mortality,All_cause_mortality,HR,5.389,1.708,17.01,0.004,threshold comparison,238,20.3,43.0,69,Retrospective cohort study,hospital,"VP1000; Colin Co Ltd, Komaki, Japan; oscillometric cuffs",Ankle; Brachial-Ankle,Age; Sex; Cardiovascular disease history; Diabetes; Blood Pressure; Lipids (cholesterol); Baseline ABI; baPWV; Upstroke Time
+32,Total arterial compliance estimated by a novel method and all-cause mortality in the elderly: the PROTEGER study,10.1007/s11357-014-9661-0,C T,Other,All-cause mortality,All_cause_mortality,OR,0.43,NA,NA,0.097,per unit increase,279,12.8,25.8,85.5,Prospective cohort study,hospital,applanation tonometry (SphygmoCor); carotid-to-femoral pulse wave velocity (Complior); pulse wave analysis (for AIx),Carotid–Femoral; Radial,Age; Sex; Blood pressure (MAP); Heart rate
+36,"The Analysis of Arterial Stiffness in Heart Failure Patients: The Prognostic Role of Pulse Wave Velocity, Augmentation Index and Stiffness Index",10.3390/jcm11123507,β0,Other,Overall Survival,All_cause_mortality,HR,2.1,1.1,4.4,NA,threshold comparison,199,14.57,61.3,76.2,Prospective cohort study,hospital,SphygmoCor XCEL; applanation tonometry; oscillometric cuffs,Carotid-Femoral; Carotid; Brachial,Age; Sex; Heart rate; LVEF; Mean blood pressure; BNP; Creatinine; HbA1C
+45,Usefulness of Upstroke Time per Cardiac Cycle for Cardiovascular and All-Cause Mortality Prediction in Patients with Normal Ankle-Brachial Index,10.5551/jat.60806,UTCC,Other,All-cause mortality,All_cause_mortality,HR,1.084,1.028,1.143,0.003,per unit increase,1076,95,56,60.4,Prospective cohort study,hospital,"ABI-form device (VP1000, Japan); oscillometric method",Brachial-Ankle; Brachial-Tibial,Age; Diabetes; Heart failure; Left ventricular hypertrophy; baPWV; LVEF

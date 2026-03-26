@@ -1,0 +1,30 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+58,Reflection Magnitude as a Predictor of Mortality The Multi-Ethnic Study of Atherosclerosis (MESA),10.1161/HYPERTENSIONAHA.114.03855,Backward Pressure Wave Amplitude,Pb,All-cause mortality,All_cause_mortality,HR,2.03,1.08,3.81,0.03,per 10 mm Hg increase,5984,117.6,48,61.9,Prospective cohort study,community,HDI/PulseWave-CR2000 tonometry device; tonometry,Radial; Aortic (derived from radial),"Age;
+Sex;
+Race/ethnicity;
+Systolic blood pressure;
+Diastolic blood pressure;
+Heart rate;
+Estimated glomerular filtration rate (eGFR);
+Urinary albumin/creatinine ratio;
+Total cholesterol;
+LDL cholesterol;
+HDL cholesterol;
+Antihypertensive medication use;
+Statin use;
+Current smoking status;
+Body mass index;
+Family history of myocardial infarction;
+Diabetes mellitus;
+C-reactive protein;
+Highest level of education;
+Family income;
+Alcohol use;
+Total caloric intake;
+Percent calories from fat;
+Physical activity;
+Ankle–brachial index;
+Maximum common carotid intima–media thickness;
+Coronary artery calcium (Agatston score);
+Ascending thoracic aortic calcium (Agatston score);
+BNP"

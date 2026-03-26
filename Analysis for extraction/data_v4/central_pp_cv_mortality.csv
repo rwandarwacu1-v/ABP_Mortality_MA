@@ -1,0 +1,12 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+15,Individual versus integration of multiple components of central blood pressure and aortic stiffness in predicting cardiovascular mortality in end-stage renal diseases,10.1038/s41371-023-00888-w,cPP,Central_PP,CV mortality,CV_mortality,HR,1.594,0.993,2.558,0.054,per SD increase,311,37.2,60,64.7,Prospective cohort,"Hôtel-Dieu de Québec Hospital, Canada",applanation tonometry; SphygmoCor; Complior SP,Radial; Carotid-Femoral,Age; Sex; Body mass index; Smoking status; Diabetes; LDL cholesterol; Blood pressure; Cardiovascular disease history
+44,Wave Reflection and Arterial Stiffness in the Prediction of 15-Year All-Cause and Cardiovascular Mortalities A Community-Based Study,10.1161/HYPERTENSIONAHA.109.139964,Central PP,Central_PP,Cardiovascular mortality,CV_mortality,HR,1.82,0.85,3.87,NA,per 1-SD increase,1272,180,53,52,Prospective cohort study,community,"applanation tonometry; SPC-350, Millar Instruments, Inc",Carotid; Carotid-femoral,Age; Sex; Height; Heart rate; current smoking; fasting plasma glucose levels; cholesterol:high-density lipoprotein cholesterol ratio
+47,Arterial stiffness in hemodialysis: which parameter to measure to predict cardiovascular mortality?,10.1159/000238822,CPP,Central_PP,Cardiovascular mortality,CV_mortality,HR,1.001,0.98,1.03,0.922,per 1 mmHg increase,98,29,61,63.4,Prospective cohort study,Dialysis units,PulsePen tonometer; handheld tonometry,Carotid-Femoral; Carotid; Carotid; Brachial-Carotid,Age; Diabetes; Cardiovascular disease history
+59,Integrated central blood pressure-aortic stiffness risk categories and cardiovascular mortality in end-stage renal disease,10.2991/artres.k.191114.004,cPP,Central_PP,CV mortality,CV_mortality,HR,1.066,0.730,1.556,0.740,per SD increase,91,29.5,61.5,63.3,Prospective cohort study,clinic,applanation tonometry; PulsePen device,Carotid-Femoral; Carotid,"Age;
+Sex;
+Brachial SBP;
+LDL cholesterol;
+Current smoking;
+Diabetes;
+BMI;
+Cardiovascular disease"

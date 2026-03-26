@@ -1,0 +1,10 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+19,Central Aortic Reservoir-Wave Analysis Improves Prediction of Cardiovascular Events in Elderly Hypertensives,10.1161/HYPERTENSIONAHA.114.04824,Systolic rate constant,Distensibility,Composite cardiovascular end point,Composite,HR,0.38,0.20,0.74,0.004,per unit increase,838,52.8,46.3,71.8,"Prospective, randomized, open-label, blinded end point study (RCT)",Community/Clinic,applanation tonometry; Millar Micro-tip SPT-301 transducer,Carotid,"Age;
+Sex;
+Blood pressure (SBP);
+Lipids (cholesterol);
+Heart rate;
+Smoking status;
+Diabetes;
+Antihypertensive medication use;
+ECG evidence of LVH"

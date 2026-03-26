@@ -1,0 +1,21 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+60,Prognostic significance of mechanical biomarkers derived from pulse wave analysis for predicting long-term cardiovascular mortality in two population-based cohorts,10.1016/j.ijcard.2016.04.070,SC,Distensibility,Cardiovascular mortality,CV_mortality,HR,1.18,1.08,1.28,<0.001,per SD increase,3483,163.2,49,53,Prospective cohort study,Community,Tonometer; SphygmoCor device with applanation tonometry using a Millar transducer,Carotid; Aortic (derived from radial),"Age;
+Sex;
+Systolic blood pressure;
+Body mass index;
+Fasting glucose;
+Triglycerides;
+LDL cholesterol;
+HDL cholesterol;
+Smoking;
+Alcohol"
+60,Prognostic significance of mechanical biomarkers derived from pulse wave analysis for predicting long-term cardiovascular mortality in two population-based cohorts,10.1016/j.ijcard.2016.04.070,DC,Distensibility,Cardiovascular mortality,CV_mortality,HR,1.18,1.09,1.28,<0.001,per SD increase,3483,163.2,49,53,Prospective cohort study,Community,Tonometer; SphygmoCor device with applanation tonometry using a Millar transducer,Carotid; Aortic (derived from radial),"Age;
+Sex;
+Systolic blood pressure;
+Body mass index;
+Fasting glucose;
+Triglycerides;
+LDL cholesterol;
+HDL cholesterol;
+Smoking;
+Alcohol"

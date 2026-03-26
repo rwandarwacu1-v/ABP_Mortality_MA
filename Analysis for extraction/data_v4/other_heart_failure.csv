@@ -1,0 +1,34 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+35,Intrinsic Frequencies of Carotid Pressure Waveforms Predict Heart Failure Events: The Framingham Heart Study,10.1161/HYPERTENSIONAHA.120.15632,ω₁,Other,Heart Failure,Heart_failure,HR,1.23,1.07,1.42,0.004,per SD increase,4700,126.72,45,52,Prospective cohort study,community,Arterial tonometry using a custom tonometer,Carotid; Carotid-femoral,"Age;
+Sex;
+Body mass index;
+Smoking status;
+Diabetes;
+Hypertension;
+Lipids;
+Blood pressure (SBP/DBP);
+Heart rate;
+Antihypertensive medication use;
+Study site or cohort indicator"
+35,Intrinsic Frequencies of Carotid Pressure Waveforms Predict Heart Failure Events: The Framingham Heart Study,10.1161/HYPERTENSIONAHA.120.15632,ω₂,Other,Heart Failure,Heart_failure,HR,0.81,0.66,0.99,0.035,per SD increase,4700,126.72,45,52,Prospective cohort study,community,Arterial tonometry using a custom tonometer,Carotid; Carotid-femoral,"Age;
+Sex;
+Body mass index;
+Smoking status;
+Diabetes;
+Hypertension;
+Lipids;
+Blood pressure (SBP/DBP);
+Heart rate;
+Antihypertensive medication use;
+Study site or cohort indicator"
+35,Intrinsic Frequencies of Carotid Pressure Waveforms Predict Heart Failure Events: The Framingham Heart Study,10.1161/HYPERTENSIONAHA.120.15632,Δω,Other,Heart Failure,Heart_failure,HR,1.26,1.05,1.50,0.013,per SD increase,4700,126.72,45,52,Prospective cohort study,community,Arterial tonometry using a custom tonometer,Carotid; Carotid-femoral,"Age;
+Sex;
+Body mass index;
+Smoking status;
+Diabetes;
+Hypertension;
+Lipids;
+Blood pressure (SBP/DBP);
+Heart rate;
+Antihypertensive medication use;
+Study site or cohort indicator"

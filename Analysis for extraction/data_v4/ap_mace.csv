@@ -1,0 +1,13 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+46,Central aortic pressure improves prediction of cardiovascular events compared to peripheral blood pressure in short-term follow-up of a hypertensive cohort,10.1080/10641963.2018.1557682,Central Augmented Pressure,AP,Major CV events,MACE,1.108,0.755,1.627,0.599,per SD increase,,372,25,64,61,Prospective cohort study,hospital,applanation tonometry; SPT-304 micromanometer; SphygmoCor software; Complior SPIV,Radial; Carotid-Femoral,Age; Sex; Smoking status; Body mass index (BMI); Antihypertensive medication use; Lipids (hyperlipidemia); Diabetes; Heart rate; Diastolic BP
+50,Aortic pressure augmentation predicts adverse cardiovascular events in patients with established coronary artery disease,10.1161/01.HYP.0000165025.16381.44,Augmentation Pressure,AP,Major Adverse Cardiovascular Events,MACE,HR,1.19,1.06,1.34,0.002,per 10 mm Hg increase,297,39.53,100,63.8,Prospective cohort study,hospital,low-compliance fluid-filled catheter; manual waveform analysis,Aortic,"Pulse pressure;
+Mean arterial pressure;
+Heart rate;
+Ejection fraction;
+Age;
+Height;
+ACEi;
+Beta-blocker;
+Statins;
+HDL;
+LDL;"

@@ -1,0 +1,66 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+8,Association of 24-h central hemodynamics and stiffness with cardiovascular events and all-cause mortality. The VASOTENS Registry,10.1097/HJH.0000000000003763,AIx,AIx,All-cause mortality/CV events,Composite,HR,1.06,0.66,1.69,0.823,per unit increase,591,50.4,49.2,58.0,Prospective cohort study,clinic/hospital,BPLab device; oscillometric cuffs,Aortic (derived from brachial),Age; Sex; Treated hypertension; Diabetes; Treated dyslipidaemia; Cardiovascular disease history
+18,"Wave Reflections, Assessed With a Novel Method for Pulse Wave Separation, Are Associated With End-Organ Damage and Clinical Outcomes",10.1161/HYPERTENSIONAHA.112.194571,AIx,AIx,Combined cardiovascular end point,Composite,HR,1.274,0.957,1.694,0.098,per SD increase,725,46.63,57.5,64,Prospective cohort study,hospital,applanation tonometry; SphygmoCor; Doppler ultrasound,Radial; Aortic (derived from radial),"Age;
+Sex;
+Systolic function;
+Mean blood pressure;
+Angioscore;
+Diabetes mellitus;
+Smoking status;
+Hypertension;
+E/E=;
+Heart rate;
+PWV aortic;
+Previous myocardial infarction;
+Statin use;
+Log nt-proBNP;
+GFR;
+CAD;
+Medications (ACE/ARB, BB, CCB, nitrates);"
+18,"Wave Reflections, Assessed With a Novel Method for Pulse Wave Separation, Are Associated With End-Organ Damage and Clinical Outcomes",10.1161/HYPERTENSIONAHA.112.194571,AIx,AIx,Combined cardiovascular end point,Composite,HR,1.275,0.978,1.661,0.07,per SD increase,725,46.63,57.5,64,Prospective cohort study,hospital,applanation tonometry; SphygmoCor; Doppler ultrasound,Radial; Aortic (derived from radial),"Age;
+Sex;
+Systolic function;
+Mean blood pressure;
+Angioscore;
+Diabetes mellitus;
+Smoking status;
+Hypertension;
+E/E=;
+Heart rate;
+PWV aortic;
+Previous myocardial infarction;
+Statin use;
+Log nt-proBNP;
+GFR;
+CAD;
+Medications (ACE/ARB, BB, CCB, nitrates);"
+21,Increased arterial wave reflections predict severe cardiovascular events in patients undergoing percutaneous coronary interventions,10.1093/eurheartj/ehi504,AIx@75,AIx,"Primary endpoint (death, MI, clinical restenosis)",Composite,RR,1.8,1.18,2.76,0.006,per increasing tertile,262,24,70.6,65.6,Prospective cohort study,hospital,applanation tonometry; SphygmoCor system,Radial; Aortic (derived from radial),Age; Sex; Smoking status; Diabetes; Prior myocardial infarction; Prior stroke; Peripheral arterial occlusive disease; Extent of coronary artery disease; Clinical presentation; Medications; Triglyceride levels; Renal function (creatinine clearance); Body mass index; Blood pressure (brachial systolic BP or brachial PP); Antihypertensive medication use (beta-blockers); Cardiovascular disease history; 
+21,Increased arterial wave reflections predict severe cardiovascular events in patients undergoing percutaneous coronary interventions,10.1093/eurheartj/ehi504,AIx@75,AIx,"Primary endpoint (death, MI, clinical restenosis)",Composite,RR,1.04,1.01,1.07,0.009,per unit increase,262,24,70.6,65.6,Prospective cohort study,hospital,applanation tonometry; SphygmoCor system,Radial; Aortic (derived from radial),Age; Sex; Smoking status; Diabetes; Prior myocardial infarction; Prior stroke; Peripheral arterial occlusive disease; Extent of coronary artery disease; Clinical presentation; Medications; Triglyceride levels; Renal function (creatinine clearance); Body mass index; Blood pressure (brachial systolic BP or brachial PP); Antihypertensive medication use (beta-blockers); Cardiovascular disease history; 
+33,Association of vascular indices with novel circulating biomarkers as prognostic factors for cardiovascular complications in patients with type 2 diabetes mellitus,10.1016/j.clinbiochem.2017.12.010,Augmentation index,AIx,Combined cardiovascular endpoint,Composite,HR,1.10,0.42,2.88,0.842,>28%,119,106,30,65,Prospective cohort study,clinic,Sphygmocor 7.01; applanation tonometry,Carotid-Femoral; Radial,Age; Sex; Body mass index; Smoking status; Hypertension; Lipids; Renal function; HbA1c
+40,Ambulatory Pulse Wave Velocity Is a Stronger Predictor of Cardiovascular Events and All-Cause Mortality Than Office and Ambulatory Blood Pressure in Hemodialysis Patients,10.1161/HYPERTENSIONAHA.117.09023,Aix(75),AIx,Composite endpoint,Composite,HR,1.579,1.187,2.102,0.002,per % increase,170,28.09,59.4,63.76,Prospective cohort study,clinic (hemodialysis centers),Mobil-O-Graph NG; oscillometric cuffs,Brachial; Aortic (derived from brachial),Age; Diabetes; Prior cardiovascular disease; Hemoglobin; BMI
+46,Central aortic pressure improves prediction of cardiovascular events compared to peripheral blood pressure in short-term follow-up of a hypertensive cohort,10.1080/10641963.2018.1557682,cAIx,AIx,Total events,Composite,HR,1.089,0.719,1.651,0.687,per SD increase,372,25,64,61,Prospective cohort study,hospital,applanation tonometry; SPT-304 micromanometer; SphygmoCor software; Complior SPIV,Radial; Carotid-Femoral,Age; Sex; Smoking status; Body mass index (BMI); Antihypertensive medication use; Lipids (hyperlipidemia); Diabetes; Heart rate; Diastolic BP
+51,Pulse waveform characteristics predict cardiovascular events and mortality in patients undergoing coronary angiography,10.1097/HJH.0b013e328336c8e9,AIx,AIx,Primary endpoint,Composite,HR,1.264,1.058,1.509,0.01,per 10% increase,520,49,100,64,Prospective cohort study,hospital,SphygmoCor; applanation tonometry,Radial; Aortic (derived from radial),"Age;
+Blood pressure (MBP, PP);
+Prior MI;
+Prior stroke;
+Body height;
+Lipids (total cholesterol);
+Hypertension;
+Peripheral arterial disease;
+Cardiovascular disease history (extent of CAD);
+Heart rate;
+Antihypertensive medication use (ACE inhibitors, ARBs, beta-blockers, calcium channel blockers, nitrates);
+Cardiovascular disease history (PCI at baseline)"
+51,Pulse waveform characteristics predict cardiovascular events and mortality in patients undergoing coronary angiography,10.1097/HJH.0b013e328336c8e9,AIx@75,AIx,Primary endpoint,Composite,HR,1.274,1.065,1.525,0.009,per 10% increase,520,49,100,64,Prospective cohort study,hospital,SphygmoCor; applanation tonometry,Radial; Aortic (derived from radial),"Age;
+Blood pressure (MBP, PP);
+Prior MI;
+Prior stroke;
+Body height;
+Lipids (total cholesterol);
+Hypertension;
+Peripheral arterial disease;
+Cardiovascular disease history (extent of CAD);
+Heart rate;
+Antihypertensive medication use (ACE inhibitors, ARBs, beta-blockers, calcium channel blockers, nitrates);
+Cardiovascular disease history (PCI at baseline)"
+56,Pulsatile hemodynamics and clinical outcomes in acute heart failure,10.1038/ajh.2011.26,cAI,AIx,Events,Composite,HR,1.68,1.03,2.74,0.04,per 1-s.d. increase,80,5.8,82.5,73.2,Prospective cohort study,hospital,VP-2000; oscillometric and arterial tonometric techniques; carotid–femoral pulse wave velocity measurement,Carotid; Brachial; Carotid–Femoral,Age; Biomarkers (NT-proBNP)

@@ -1,0 +1,18 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+18,"Wave Reflections, Assessed With a Novel Method for Pulse Wave Separation, Are Associated With End-Organ Damage and Clinical Outcomes",10.1161/HYPERTENSIONAHA.112.194571,Reflection index,Reflection_Index,Combined cardiovascular end point,Composite,HR,1.375,1.068,1.770,0.01,per SD increase,725,46.63,57.5,64,Prospective cohort study,hospital,applanation tonometry; SphygmoCor; Doppler ultrasound,Radial; Aortic (derived from radial),"Age;
+Sex;
+Systolic function;
+Mean blood pressure;
+Angioscore;
+Diabetes mellitus;
+Smoking status;
+Hypertension;
+E/E=;
+Heart rate;
+PWV aortic;
+Previous myocardial infarction;
+Statin use;
+Log nt-proBNP;
+GFR;
+CAD;
+Medications (ACE/ARB, BB, CCB, nitrates);"

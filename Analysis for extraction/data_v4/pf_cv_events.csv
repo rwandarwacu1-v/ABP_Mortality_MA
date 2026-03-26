@@ -1,0 +1,31 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+2,Components of hemodynamic load and cardiovascular events: the Framingham Heart Study,10.1161/CIRCULATIONAHA.114.011357,Forward pressure wave amplitude,Pf,Incident CVD,CV_events,HR,1.32,1.06,1.64,0.01,per SD increase,2492,64.8,44,66,Prospective cohort study,community,Arterial tonometry; custom tonometer,Carotid; Brachial; Radial; Femoral,"Age;
+Sex;
+Antihypertensive medication use;
+Body mass index;
+Heart rate;
+Lipids (total and high-density lipoprotein cholesterol);
+Smoking status;
+Diabetes;
+Blood pressure (systolic blood pressure);"
+2,Components of hemodynamic load and cardiovascular events: the Framingham Heart Study,10.1161/CIRCULATIONAHA.114.011357,Primary pressure wave amplitude,Pf,Incident CVD,CV_events,HR,1.17,0.95,1.44,0.13,per SD increase,2492,64.8,44,66,Prospective cohort study,community,Arterial tonometry; custom tonometer,Carotid; Brachial; Radial; Femoral,"Age;
+Sex;
+Antihypertensive medication use;
+Body mass index;
+Heart rate;
+Lipids (total and high-density lipoprotein cholesterol);
+Smoking status;
+Diabetes;
+Blood pressure (systolic blood pressure);"
+6,Identification of Distinct Arterial Waveform Clusters and a Longitudinal Evaluation of Their Clinical Usefulness, 10.1161/HYPERTENSIONAHA.119.12625 ,Forward pressure amplitude,Pf,Cardiovascular events,CV_events,HR,1.32,1.18,1.48,NA,per SD increase,4253,55.2,55.2,65,Analaysis of RCT (Vit D supplementation),community,"Omron T9P oscillometric device; BP+ device (Uscom, Sydney, Australia) for suprasystolic oscillometry",Brachial,Age; Sex; Race/ethnicity; BMI; Height; Smoking status; Diabetes; Antihypertensive medication use; total:HDL cholesterol ratio; 2013 New Zealand Deprivation Index 
+43,Microvascular function contributes to the relation between aortic stiffness and cardiovascular events: Framingham,10.1161/CIRCIMAGING.116.004979,Primary pressure wave amplitude,Pf,Incident CVD,CV_events,HR,1.12,0.99,1.27,0.06,per unit increase,4547,103.2,46,51,Prospective cohort study,community,Arterial tonometry using a custom tonometer,Carotid-Femoral; Brachial; Carotid,"Age;
+Sex;
+Cohort;
+Total cholesterol;
+High-density lipoprotein cholesterol;
+Systolic blood pressure;
+Smoking;
+Diabetes;
+Hypertension treatment;
+Body mass index;
+Relatedness among full siblings"

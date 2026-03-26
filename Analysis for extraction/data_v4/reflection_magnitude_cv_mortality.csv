@@ -1,0 +1,40 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+58,Reflection Magnitude as a Predictor of Mortality The Multi-Ethnic Study of Atherosclerosis (MESA),10.1161/HYPERTENSIONAHA.114.03855,Reflection Magnitude,Reflection_Magnitude,Cardiovascular mortality,CV_mortality,HR,1.71,1.06,2.77,0.03,per 10% increase,5984,117.6,48,61.9,Prospective cohort study,community,HDI/PulseWave-CR2000 tonometry device; tonometry,Radial; Aortic (derived from radial),"Age;
+Sex;
+Race/ethnicity;
+Systolic blood pressure;
+Diastolic blood pressure;
+Heart rate;
+Estimated glomerular filtration rate (eGFR);
+Urinary albumin/creatinine ratio;
+Total cholesterol;
+LDL cholesterol;
+HDL cholesterol;
+Antihypertensive medication use;
+Statin use;
+Current smoking status;
+Body mass index;
+Family history of myocardial infarction;
+Diabetes mellitus;
+C-reactive protein;
+Highest level of education;
+Family income;
+Alcohol use;
+Total caloric intake;
+Percent calories from fat;
+Physical activity;
+Ankle–brachial index;
+Maximum common carotid intima–media thickness;
+Coronary artery calcium (Agatston score);
+Ascending thoracic aortic calcium (Agatston score);
+BNP"
+60,Prognostic significance of mechanical biomarkers derived from pulse wave analysis for predicting long-term cardiovascular mortality in two population-based cohorts,10.1016/j.ijcard.2016.04.070,RM,Reflection_Magnitude,Cardiovascular mortality,CV_mortality,HR,1.37,1.07,1.76,NA,per SD increase,3483,163.2,49,53,Prospective cohort study,Community,Tonometer; SphygmoCor device with applanation tonometry using a Millar transducer,Carotid; Aortic (derived from radial),"Age;
+Sex;
+Systolic blood pressure;
+Body mass index;
+Fasting glucose;
+Triglycerides;
+LDL cholesterol;
+HDL cholesterol;
+Smoking;
+Alcohol"

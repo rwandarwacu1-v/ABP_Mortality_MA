@@ -1,0 +1,21 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+2,Components of hemodynamic load and cardiovascular events: the Framingham Heart Study,10.1161/CIRCULATIONAHA.114.011357,Characteristic impedance,Other,Incident CVD,CV_events,HR,1.36,1.09,1.71,0.008,per SD increase,2492,64.8,44,66,Prospective cohort study,community,Arterial tonometry; custom tonometer,Carotid; Brachial; Radial; Femoral,"Age;
+Sex;
+Antihypertensive medication use;
+Body mass index;
+Heart rate;
+Lipids (total and high-density lipoprotein cholesterol);
+Smoking status;
+Diabetes;
+Blood pressure (systolic blood pressure);"
+2,Components of hemodynamic load and cardiovascular events: the Framingham Heart Study,10.1161/CIRCULATIONAHA.114.011357,Global reflection coefficient,Other,Incident CVD,CV_events,HR,0.93,0.78,1.12,0.45,per SD increase,2492,64.8,44,66,Prospective cohort study,community,Arterial tonometry; custom tonometer,Carotid; Brachial; Radial; Femoral,"Age;
+Sex;
+Antihypertensive medication use;
+Body mass index;
+Heart rate;
+Lipids (total and high-density lipoprotein cholesterol);
+Smoking status;
+Diabetes;
+Blood pressure (systolic blood pressure);"
+6,Identification of Distinct Arterial Waveform Clusters and a Longitudinal Evaluation of Their Clinical Usefulness, 10.1161/HYPERTENSIONAHA.119.12625 ,Reservoir pressure amplitude,Other,Cardiovascular events,CV_events,HR,1.19,1.07,1.32,NA,per SD increase,4253,55.2,55.2,65,Analaysis of RCT (Vit D supplementation),community,"Omron T9P oscillometric device; BP+ device (Uscom, Sydney, Australia) for suprasystolic oscillometry",Brachial,Age; Sex; Race/ethnicity; BMI; Height; Smoking status; Diabetes; Antihypertensive medication use; total:HDL cholesterol ratio; 2013 New Zealand Deprivation Index 
+6,Identification of Distinct Arterial Waveform Clusters and a Longitudinal Evaluation of Their Clinical Usefulness, 10.1161/HYPERTENSIONAHA.119.12625 ,loge(wave reflection index),Other,Cardiovascular events,CV_events,HR,1.20,1.06,1.36,NA,per SD increase,4253,55.2,55.2,65,Analaysis of RCT (Vit D supplementation),community,"Omron T9P oscillometric device; BP+ device (Uscom, Sydney, Australia) for suprasystolic oscillometry",Brachial,Age; Sex; Race/ethnicity; BMI; Height; Smoking status; Diabetes; Antihypertensive medication use; total:HDL cholesterol ratio; 2013 New Zealand Deprivation Index 

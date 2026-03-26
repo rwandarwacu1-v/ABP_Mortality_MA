@@ -1,0 +1,8 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+17,Upstroke Time as a Novel Predictor of Mortality in Patients with Chronic Kidney Disease,10.3390/diagnostics10060422,Upstroke time,Other,Cardiovascular mortality,CV_mortality,HR,1.010,1.003,1.017,0.007,per unit increase,472,91,51.3,66.8,Prospective cohort study,hospital,Colin VP-1000,Ankle,"- Age
+- Cardiovascular disease history (coronary artery disease)
+- Heart failure history (congestive heart failure)
+- Renal function (eGFR)
+- Cerebrovascular disease"
+45,Usefulness of Upstroke Time per Cardiac Cycle for Cardiovascular and All-Cause Mortality Prediction in Patients with Normal Ankle-Brachial Index,10.5551/jat.60806,UTCC,Other,Cardiovascular mortality,CV_mortality,HR,1.134,1.041,1.236,0.004,per unit increase,1076,95,56,60.4,Prospective cohort study,hospital,"ABI-form device (VP1000, Japan); oscillometric method",Brachial-Ankle; Brachial-Tibial,Age; Diabetes; Heart failure; Left ventricular hypertrophy; baPWV; LVEF
+47,Arterial stiffness in hemodialysis: which parameter to measure to predict cardiovascular mortality?,10.1159/000238822,AMP,Other,Cardiovascular mortality,CV_mortality,HR,1.41,1.03,1.92,0.030,per 10% decrease,98,29,61,63.4,Prospective cohort study,Dialysis units,PulsePen tonometer; handheld tonometry,Carotid-Femoral; Carotid; Carotid; Brachial-Carotid,Age; Diabetes; Cardiovascular disease history

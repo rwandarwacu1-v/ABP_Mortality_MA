@@ -1,0 +1,7 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+26,Comparison of the Association Between Arterial Stiffness Indices and Heart Failure in Patients With High Cardiovascular Risk: A Retrospective Study,10.3389/fcvm.2021.782849,- Central PP,Central_PP,Heart Failure,Heart_failure,HR,1.44,1.17,1.78,<0.001,per SD increase,"3,034",56.4,54.6,59.2,Prospective cohort study,hospital,"- SphygmoCor system (for central hemodynamics)
+- High-fidelity micromanometer (Millar Instruments) (for peripheral pressure waveforms)
+- Volume-plethysmography device (OMRON) (for baPWV)
+- Carotid-femoral pulse wave measurement (for cfPWV)","- Aortic (derived from radial)
+- Carotid-femoral
+- Brachial-ankle",Age; Sex; Body mass index; Antihypertensive medication use; Hemoglobin level; Renal function (eGFR); Mean blood pressure

@@ -1,0 +1,33 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+4,White coat hypertension is more risky than prehypertension: important role of arterial wave reflections,10.1161/HYPERTENSIONAHA.111.00569,Augmentation Index,AIx,Cardiovascular mortality,CV_mortality,Beta Coefficient,0.124,0.181,<0.001,per unit increase,,1257,180,53,53,Prospective cohort study,community,"Tonometer (model SPC-350, Millar Instruments, Inc); Carotid-femoral Doppler PWV (Parks model 802, Parks Medical Electronics, Inc)",Carotid; Carotid-femoral,Age; Sex; Body mass index; Smoking status; Diabetes (fasting plasma glucose); Lipids (total cholesterol/high-density lipoprotein-cholesterol ratio)
+9,"Skin autofluorescence, arterial stiffness and Framingham risk score as predictors of clinical outcome in chronic kidney disease patients: a cohort study",10.1093/ndt/gfx371,AIx,AIx,CVD mortality,CV_mortality,HR,2.14,1.18,3.89,0.01,per SD increase,261,25,66,56,Prospective cohort study with cross-sectional elements,Hospital/Clinic,SphygmoCor; applanation tonometry; cuff-based measurement,Radial; Brachial,"Framingham Risk Score (FRS);
+High-sensitivity C-reactive protein (hsCRP);
+Serum albumin;
+Presence of cardiovascular disease (CVD);
+Haemoglobin;
+Fat body mass index (FBMI);
+Handgrip strength (HGS)"
+15,Individual versus integration of multiple components of central blood pressure and aortic stiffness in predicting cardiovascular mortality in end-stage renal diseases,10.1038/s41371-023-00888-w,AIx@75,AIx,CV mortality,CV_mortality,HR,1.502,1.166,1.934,0.002,per SD increase,311,37.2,60,64.7,Prospective cohort,"Hôtel-Dieu de Québec Hospital, Canada",applanation tonometry; SphygmoCor; Complior SP,Radial; Carotid-Femoral,Age; Sex; Body mass index; Smoking status; Diabetes; LDL cholesterol; Blood pressure; Cardiovascular disease history
+38,Arterial wave reflections and survival in end-stage renal failure,10.1161/01.hyp.38.3.434,AIX,AIx,CV mortality,CV_mortality,RR,1.48,1.16,1.90,<0.0001,per 10% increase,180,52,61,54,Prospective cohort study,hospital,"applanation tonometry; high-fidelity straingauge transducer (SPT-301, Millar Instruments); carotid–femoral Doppler PWV",Carotid; Carotid-Femoral,"All-Cause Mortality: Age; Diastolic blood pressure; ACE inhibitor use; Aortic pulse wave velocity; Augmentation index
+Cardiovascular Mortality: Prior cardiovascular disease; ACE inhibitor use; Aortic pulse wave velocity; Augmentation index"
+44,Wave Reflection and Arterial Stiffness in the Prediction of 15-Year All-Cause and Cardiovascular Mortalities A Community-Based Study,10.1161/HYPERTENSIONAHA.109.139964,Augmentation Index,AIx,Cardiovascular mortality,CV_mortality,HR,1.58,1.20,2.07,NA,per 1-SD increase,1272,180,53,52,Prospective cohort study,community,"applanation tonometry; SPC-350, Millar Instruments, Inc",Carotid; Carotid-femoral,Age; Sex; Height; Heart rate; current smoking; fasting plasma glucose levels; cholesterol:high-density lipoprotein cholesterol ratio
+47,Arterial stiffness in hemodialysis: which parameter to measure to predict cardiovascular mortality?,10.1159/000238822,Augmentation Index,AIx,Cardiovascular mortality,CV_mortality,HR,1.01,0.97,1.06,0.531,per 1% increase,98,29,61,63.4,Prospective cohort study,Dialysis units,PulsePen tonometer; handheld tonometry,Carotid-Femoral; Carotid; Carotid; Brachial-Carotid,Age; Diabetes; Cardiovascular disease history
+52,Arterial Stiffness Predicts Mortality in Individuals With Type 1 Diabetes,10.2337/dc20-0078,AIx,AIx,Cardiovascular and/or diabetes-related mortality,CV_mortality,HR,2.30,1.38,3.83,0.001,per SD increase,906,98.4,45.9,43.2,Prospective cohort study,Clinic/Community,applanation tonometry; SphygmoCor; high-fidelity micromanometer; SPC-301,Radial; Aortic (derived from radial),Age; Sex; Body mass index or weight; HbA1c; Renal function (eGFR); Cardiovascular disease history
+59,Integrated central blood pressure-aortic stiffness risk categories and cardiovascular mortality in end-stage renal disease,10.2991/artres.k.191114.004,AIx,AIx,CV mortality,CV_mortality,HR,1.431,0.929,2.203,0.104,per SD increase,91,29.5,61.5,63.3,Prospective cohort study,clinic,applanation tonometry; PulsePen device,Carotid-Femoral; Carotid,"Age;
+Sex;
+Brachial SBP;
+LDL cholesterol;
+Current smoking;
+Diabetes;
+BMI;
+Cardiovascular disease"
+60,Prognostic significance of mechanical biomarkers derived from pulse wave analysis for predicting long-term cardiovascular mortality in two population-based cohorts,10.1016/j.ijcard.2016.04.070,AI,AIx,Cardiovascular mortality,CV_mortality,HR,1.34,1.01,1.77,NA,per SD increase,3483,163.2,49,53,Prospective cohort study,Community,Tonometer; SphygmoCor device with applanation tonometry using a Millar transducer,Carotid; Aortic (derived from radial),"Age;
+Sex;
+Systolic blood pressure;
+Body mass index;
+Fasting glucose;
+Triglycerides;
+LDL cholesterol;
+HDL cholesterol;
+Smoking;
+Alcohol"

@@ -1,0 +1,11 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+27,Integrated central blood pressure-aortic stiffness risk score for cardiovascular risk stratification in chronic kidney disease,10.1556/2060.105.2018.4.29,cPP,Central_PP,CV events and CV mortality,CV_events,HR,1.539,0.980,2.416,0.061,per SD increase,100,67.6,48,66.00,Retrospective cohort study,clinic,tonometric method; PulsePen device,Carotid-Femoral; ,"Age;
+Sex;
+Body mass index;
+Smoking status;
+Diabetes;
+Lipids cholesterol;
+Renal function (eGFR or creatinine);
+Blood pressure;
+Cardiovascular disease history;"
+53,Excessive wave reflections on admission predict post-discharge events in patients hospitalized due to acute heart failure,10.1093/eurjhf/hfs124,carotid PP,Central_PP,CV events,CV_events,HR,1.35,1.05,1.73,0.019,per SD increase,120,19.8,83.3,72,Prospective cohort study,hospital,VP-2000; oscillometric and arterial tonometric techniques,Carotid; Carotid-femoral,Age; Renal function (eGFR); Haemoglobin; Biomarkers (NT-proBNP)

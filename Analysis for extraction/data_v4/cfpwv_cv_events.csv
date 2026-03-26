@@ -1,0 +1,12 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+43,Microvascular function contributes to the relation between aortic stiffness and cardiovascular events: Framingham,10.1161/CIRCIMAGING.116.004979,Carotid-femoral pulse wave velocity,cfPWV,Incident CVD,CV_events,HR,1.32,1.07,1.63,0.01,per unit increase,4547,103.2,46,51,Prospective cohort study,community,Arterial tonometry using a custom tonometer,Carotid-Femoral; Brachial; Carotid,"Age;
+Sex;
+Cohort;
+Total cholesterol;
+High-density lipoprotein cholesterol;
+Systolic blood pressure;
+Smoking;
+Diabetes;
+Hypertension treatment;
+Body mass index;
+Relatedness among full siblings"

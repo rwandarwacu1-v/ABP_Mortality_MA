@@ -1,0 +1,21 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+8,Association of 24-h central hemodynamics and stiffness with cardiovascular events and all-cause mortality. The VASOTENS Registry,10.1097/HJH.0000000000003763,Central PP,Central_PP,All-cause mortality/CV events,Composite,HR,1.18,0.76,1.82,0.471,per unit increase,591,50.4,49.2,58.0,Prospective cohort study,clinic/hospital,BPLab device; oscillometric cuffs,Aortic (derived from brachial),Age; Sex; Treated hypertension; Diabetes; Treated dyslipidaemia; Cardiovascular disease history
+18,"Wave Reflections, Assessed With a Novel Method for Pulse Wave Separation, Are Associated With End-Organ Damage and Clinical Outcomes",10.1161/HYPERTENSIONAHA.112.194571,cPP,Central_PP,Combined cardiovascular end point,Composite,HR,1.327,1.036,1.699,0.026,per SD increase,725,46.63,57.5,64,Prospective cohort study,hospital,applanation tonometry; SphygmoCor; Doppler ultrasound,Radial; Aortic (derived from radial),"Age;
+Sex;
+Systolic function;
+Mean blood pressure;
+Angioscore;
+Diabetes mellitus;
+Smoking status;
+Hypertension;
+E/E=;
+Heart rate;
+PWV aortic;
+Previous myocardial infarction;
+Statin use;
+Log nt-proBNP;
+GFR;
+CAD;
+Medications (ACE/ARB, BB, CCB, nitrates);"
+25,The significance of micro-and macrovascular biomarkers on cardiovascular outcome in chronic kidney disease: a prospective cohort study,10.1038/jhh.2015.96,Central Pulse Pressure,Central_PP,CV endpoint,Composite,HR,1.04,1.01,1.07,0.005,per 1mmHg increase,94,52,48,65.3,Prospective cohort study,clinic,applanation tonometry; PulsePen device,Carotid-femoral; Carotid,Diabetes; lnFGF23
+56,Pulsatile hemodynamics and clinical outcomes in acute heart failure,10.1038/ajh.2011.26,Central PP,Central_PP,Events,Composite,HR,1.63,1.167,2.26,<0.01,per 1-s.d. increase,80,5.8,82.5,73.2,Prospective cohort study,hospital,VP-2000; oscillometric and arterial tonometric techniques; carotid–femoral pulse wave velocity measurement,Carotid; Brachial; Carotid–Femoral,Age; Biomarkers (NT-proBNP)

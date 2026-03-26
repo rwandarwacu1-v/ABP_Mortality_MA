@@ -1,0 +1,232 @@
+Multivariable analysis results (arterial waveform only): Report one exposure–outcome association per line, using exactly the following format and nothing else: Exposure | Outcome | EffectType | EffectSize | CI_Lower | CI_Upper | P_value | Scaling Where: Exposure = arterial waveform parameter only (e.g. cfPWV, AIx@75, SC, DC, Pb, Pf, SEVR) Outcome = cardiovascular outcome EffectType = HR, OR, or RR EffectSize = numeric value only CI_Lower / CI_Upper = numeric values only P_value = numeric if reported, otherwise NA Scaling = per unit increase; per SD increase; threshold comparison; quantile comparison If multiple arterial waveform parameters were analysed, list each as a separate line. If arterial waveform parameters were measured but not included in multivariable regression, list them at the end as: Not analysed in multivariable models: [parameter1, parameter2]
+
+"Forward pressure wave amplitude | Incident CVD | HR | 1.32 | 1.06 | 1.64 | 0.01 | per SD increase
+Backward pressure wave amplitude | Incident CVD | HR | 1.20 | 0.98 | 1.47 | 0.08 | per SD increase
+Characteristic impedance | Incident CVD | HR | 1.36 | 1.09 | 1.71 | 0.008 | per SD increase
+Primary pressure wave amplitude | Incident CVD | HR | 1.17 | 0.95 | 1.44 | 0.13 | per SD increase
+Global reflection coefficient | Incident CVD | HR | 0.93 | 0.78 | 1.12 | 0.45 | per SD increase"
+"RWTT | Death | HR | 1.67 | 1.03 | 2.7 | NA | per SD increase
+WPE/QZc | Death | HR | 1.37 | 0.94 | 1.98 | NA | per SD increase
+Augmentation Index | Death | HR | 1.04 | 0.69 | 1.59 | NA | per SD increase
+Reflection Magnitude | Death | HR | 0.82 | 0.5 | 1.35 | NA | per SD increase
+QZc | Death | HR | 0.76 | 0.48 | 1.18 | NA | per SD increase"
+"Augmentation Index| Cardiovascular mortality | Beta Coefficient | 0.124 | 0.181 | <0.001 | per unit increase
+PWV| Cardiovascular mortality | Beta Coefficient | 0.028 | 0.155 | <0.001 | per unit increase"
+"aPWV | Myocardial infarction | HR | 1.38 | 1.046 | 1.82 | .023 | per SD increase
+aPWV | Stroke | HR | 1.186 | 0.844 | 1.666 | 0.327 | per SD increase
+AIx | Myocardial infarction | HR | 1.292 | 0.884 | 1.889 | .186 | per SD increase
+AIx | Stroke | HR | 1.719 | 1.137 | 2.599 | 0.010 | per SD increase"
+"Augmentation index| Cardiovascular events | HR | 1.33 | 1.13 | 1.57 | NA | per SD increase
+loge(excess pressure integral) | Cardiovascular events | HR | 1.28 | 1.14 | 1.43 | NA | per SD increase
+Reservoir pressure amplitude | Cardiovascular events | HR | 1.19 | 1.07 | 1.32 | NA | per SD increase
+Forward pressure amplitude | Cardiovascular events | HR | 1.32 | 1.18 | 1.48 | NA | per SD increase
+Backward pressure amplitude | Cardiovascular events | HR | 1.27 | 1.14 | 1.42 | NA | per SD increase
+Pulse wave velocity| Cardiovascular events | HR | 1.83 | 1.43 | 2.33 | NA | per SD increase
+loge(wave reflection index)| Cardiovascular events | HR | 1.20 | 1.06 | 1.36 | NA | per SD increase
+"
+"Malmo|cf-PTT CV | All-cause mortality | HR | 1.24 | 1.13 | 1.37 | <0.001 | per SD increase
+Shanghai|cf-PTT CV | All-cause mortality | HR | 1.21 | 1.10 | 1.33 | <0.001 | per SD increase
+cf-PTT CV | Cardiovascular mortality | HR | 1.60 | 1.33 | 1.91 | <0.001 | per SD increase
+PWV | All-cause mortality | HR | 1.19 | 1.06 | 1.34 | 0.003 | per SD increase
+PWV | Cardiovascular mortality | HR | 1.41 | 1.12 | 1.78 | 0.003 | per SD increase"
+"PWV | All-cause mortality/CV events | HR | 1.02 | 0.64 | 1.63 | 0.924 | per unit increase
+AIx | All-cause mortality/CV events | HR | 1.06 | 0.66 | 1.69 | 0.823 | per unit increase
+Central PP | All-cause mortality/CV events | HR | 1.18 | 0.76 | 1.82 | 0.471 | per unit increase"
+"AIx | All-cause mortality | HR | 1.74 | 1.16 | 2.60 | 0.008 | per SD increase
+AIx | CVD mortality | HR | 2.14 | 1.18 | 3.89 | 0.01 | per SD increase"
+"PP | All-cause mortality | HR | 1.02 | 0.81 | 1.30 | NA | per 10 mmHg increase
+PP | CVD events | HR | 1.12 | 0.92 | 1.34 | NA | per 10 mmHg increase
+PP | CHD events | HR | 1.35 | 1 | 1.82 | NA | per 10 mmHg increase"
+"Carotid Peterson’s Elastic Modulus (PEM) | Incident cardiovascular disease | HR | 1.10 | 1.03 | 1.17 | 0.007 | per SD increase
+Carotid Pulse Wave Velocity (PWV) | Incident cardiovascular disease | HR | 1.09 | 1.02 | 1.17 | 0.017 | per SD increase
+Aortic Distensibility Coefficient (DC) | Incident cardiovascular disease | HR | 1.18 | 1.02 | 1.37 | NA | per SD decrease
+Aortic Peterson’s Elastic Modulus (PEM) | Incident cardiovascular disease | HR | 0.98 | 0.89 | 1.07 | NA | per SD increase"
+"Ascending aortic distensibility | CVD events | HR | 0.49 | 0.25 | 0.95 | 0.01 | continuous
+Descending aortic distensibility | CVD events | HR | 0.70 | 0.41 | 1.20 | 0.19 | continuous
+Pulse wave velocity | CVD events | HR | 1.07 | 0.90 | 1.26 | 0.45 | continuous"
+"XSPI | CVD events | HR | 1.53 | 1.07 | 2.20 | 0.02 | per unit increase
+"
+"AIx | CVD events | HR | 0.82 | 0.45 | 1.49 | 0.51 | threshold comparison (above vs below median)
+Time to augmentation point | CVD events | 0.94 | 0.55 | 1.60 | 0.82 | threshold comparison (above vs below median)"
+"PWV | CV mortality | HR | 1.186 | 0.944 | 1.491 | 0.144 | per SD increase
+cPP | CV mortality | HR | 1.594 | 0.993 | 2.558 | 0.054 | per SD increase
+AIx@75 | CV mortality | HR | 1.502 | 1.166 | 1.934 | 0.002 | per SD increase"
+"DPPI | All-cause mortality | HR | 1.14 | 1.02 | 1.28 | 0.024 | per SD increase
+DPPI | Cardiovascular mortality | HR | 1.45 | 1.22 | 1.73 | <0.001 | per SD increase
+DPPI | Incident heart failure with reduced ejection fraction | HR | 1.32 | 1.08 | 1.60 | 0.005 | per SD increase"
+"Upstroke time | Cardiovascular mortality | HR | 1.010 | 1.003 | 1.017 | 0.007 | per unit increase
+Upstroke time | All-cause mortality | HR | 1.009 | 1.004 | 1.013 | <0.001 | per unit increase"
+"cPP | Combined cardiovascular end point | HR | 1.327 | 1.036 | 1.699 | 0.026 | per SD increase
+AIx | Combined cardiovascular end point | HR | 1.274 | 0.957 | 1.694 | 0.098 | per SD increase
+AIx | Combined cardiovascular end point | HR | 1.275 | 0.978 | 1.661 | 0.07 | per SD increase
+Augmented Pressure | Combined cardiovascular end point | HR | 1.396 | 1.061 | 1.836 | 0.02 | per SD increase
+Incident pressure wave height | Combined cardiovascular end point | HR | 1.240 | 1.002 | 1.534 | 0.049 | per SD increase
+Reflection magnitude | Combined cardiovascular end point | HR | 1.364 | 1.072 | 1.735 | 0.01 | per SD increase
+Reflection index | Combined cardiovascular end point | HR | 1.375 | 1.068 | 1.770 | 0.01 | per SD increase
+Forward wave amplitude| Combined cardiovascular end point | HR | 1.213 | 0.952 | 1.545 | 0.12 | per SD increase
+Backward wave amplitude| Combined cardiovascular end point | HR | 1.463 | 1.132 | 1.892 | 0.004 | per SD increase
+"
+"Systolic rate constant | Fatal and nonfatal stroke and myocardial infarction | HR | 0.33 | 0.13 | 0.82 | 0.016 | per unit increase
+Systolic rate constant | Composite cardiovascular end point | HR | 0.38 | 0.20 | 0.74 | 0.004 | per unit increase"
+%MAP | All-cause mortality | HR | 5.389 | 1.708 | 17.01 | 0.004 | threshold comparison
+"AIx@75 | Primary endpoint (death, MI, clinical restenosis) | RR | 1.8 | 1.18 | 2.76 | 0.006 | per increasing tertile
+AIx@75 | Primary endpoint (death, MI, clinical restenosis) | RR | 1.04 | 1.01 | 1.07 | 0.009 | per unit increase"
+"PTC1 | Heart Failure | HR | 1.02 | 0.90 | 1.17 | 0.72 | per SD increase
+PTC1 | HFrEF | HR | 1.07 | 0.90 | 1.28 | 0.45 | per SD increase
+PTC2 | Heart Failure | HR | 0.73 | 0.63| 0.85 | <0.0001| per SD increase
+PTC2 | HFrEF | HR | 0.67 | 0.56 | 0.80 | <0.0001 | per SD increase
+"
+"aPWV | Total mortality | HR | 1.18 | 1.07 | 1.3 | 0.0008 | per unit increase
+Aix@75 | Total mortality | HR | 0.99 | 0.95 | 1.03 | 0.848 | per unit increase"
+"AIx@75 | All cause mortality | HR | 1.54 | 1.08 | 2.20 | 0.017 | per SD increase
+Buckberg index (SEVR) |All cause mortality | HR | 1.20 | 0.87 | 1.65 | 0.28 | per SD increase"
+Central Pulse Pressure | CV endpoint | HR | 1.04 | 1.01 | 1.07 | 0.005 | per 1mmHg increase
+"- cfPWV | Heart Failure | HR | 1.29 | 1.02 | 1.63 | 0.032 | per SD increase
+- Central PP | Heart Failure | HR | 1.44 | 1.17 | 1.78 | <0.001 | per SD increase
+"
+"PWV | CV events and CV mortality | HR | 1.227 | 0.865 | 1.740 | 0.253 | per SD increase
+cPP | CV events and CV mortality | HR | 1.539 | 0.980 | 2.416 | 0.061 | per SD increase
+Aix | CV events and CV mortality | HR | 1.399 | 1.041 | 1.879 | 0.026 | per SD increase"
+"Aix | Mortality | OR | 1.128 | 1.026 | 1.240 | 0.013 | per unit increase
+PWV | Mortality | OR | 1.244 | 1.042 | 1.285 | 0.025 | per unit increase"
+"Central pulse pressure | All-cause mortality | HR | 1.18 | 1.12 | 1.25 | NA | per SD increase
+Pulse pressure amplification (C/B ratio) | All-cause mortality | HR | 1.22 | 1.12 | 1.32 | NA | per SD increase
+Central pulse pressure | Cardiovascular mortality | HR | 1.21 | 1.15 | 1.28 | NA | per SD increase
+Pulse pressure amplification (C/B ratio) | Cardiovascular mortality | HR | 1.41 | 1.14 | 1.73 | NA | per SD increase"
+"CAVI index >7.2 | Composite | HR | 1.60 | 1.21 | 1.99 | NA | threshold comparison
+PWVcf >13 m/s | Composite | HR | 1.91 | 1.53 | 2.20 | NA | threshold comparison
+R-AI index >1 | Composite | HR | 1.48 | 1.11 | 1.85 | NA | threshold comparison"
+"Pfor | Primary end point | HR | 1.27 | 1.07 | 1.49 | 0.005 | per SD increase
+Pfor | Total mortality | HR | 1.06 | 0.85 | 1.31 | 0.604 | per SD increase
+Pfor | Coronary events | HR | 1.23 | 0.97 | 1.57 | 0.090 | per SD increase
+Pfor | Stroke | HR | 1.04 | 0.76 | 1.43 | 0.807 | per SD increase
+Pref | Primary end point | HR | 0.98 | 0.81 | 1.19 | 0.821 | per SD increase
+Pref | Total mortality | HR | 1.13 | 0.89 | 1.44 | 0.327 | per SD increase
+Pref | Coronary events | HR | 1.21 | 0.93 | 1.56 | 0.160 | per SD increase
+Pref | Stroke | HR | 1.00 | 0.71 | 1.41 | >0.999 | per SD increase
+Reflection magnitude | Primary end point | HR | 0.84 | 0.69 | 1.01 | 0.065 | per SD increase
+Reflection magnitude | Total mortality | HR | 1.17 | 0.89 | 1.54 | 0.271 | per SD increase
+Reflection magnitude | Coronary events | HR | 0.99 | 0.75 | 1.31 | 0.946 | per SD increase
+Reflection magnitude | Stroke | HR | 0.97 | 0.67 | 1.40 | 0.860 | per SD increase
+Tfor | Primary end point | HR | 1.25 | 1.07 | 1.45 | 0.005 | per SD increase
+Tfor | Total mortality | HR | 1.15 | 0.94 | 1.40 | 0.189 | per SD increase
+Tfor | Coronary events | HR | 1.37 | 1.09 | 1.73 | 0.008 | per SD increase
+Tfor | Stroke | HR | 0.97 | 0.73 | 1.28 | 0.827 | per SD increase
+Tref | Primary end point | HR | 1.01 | 0.84 | 1.22 | 0.892 | per SD increase
+Tref | Total mortality | HR | 0.68 | 0.53 | 0.87 | 0.002 | per SD increase
+Tref | Coronary events | HR | 1.33 | 1.02 | 1.73 | 0.033 | per SD increase
+Tref | Stroke | HR | 0.84 | 0.59 | 1.20 | 0.340 | per SD increase
+Tfor/Tref | Primary end point | HR | 1.32 | 1.12 | 1.56 | <0.001 | per SD increase
+Tfor/Tref | Total mortality | HR | 1.25 | 1.01 | 1.54 | 0.037 | per SD increase
+Tfor/Tref | Coronary events | HR | 1.37 | 1.07 | 1.74 | 0.013 | per SD increase
+Tfor/Tref | Stroke | HR | 1.01 | 0.76 | 1.35 | 0.941 | per SD increase"
+"C T | All-cause mortality | OR | 0.43 | NA | NA | 0.097 | per unit increase
+PWV | All-cause mortality | OR | 2.13 | NA | NA | 0.472 | per unit increase
+AIx | All-cause mortality | OR | 1 | NA | NA | 0.952 | per unit increase"
+"PWV | Combined cardiovascular endpoint | HR | 3.83 | 1.21 | 12.17 | 0.023 | ≥10m/s
+Augmentation index | Combined cardiovascular endpoint | HR | 1.10 | 0.42 | 2.88 | 0.842 | >28%"
+"PWV | Mortality | HR | 1.81 | 1.03 | 3.10 | 0.022 | per unit increase
+AI | Mortality | HR | 1.83 | 1.08 | 3.08 | 0.024 | per unit increase"
+"ω₁ | Heart Failure | HR | 1.23 | 1.07 | 1.42 | 0.004 | per SD increase
+ω₂ | Heart Failure | HR | 0.81 | 0.66 | 0.99 | 0.035 | per SD increase
+Δω | Heart Failure | HR | 1.26 | 1.05 | 1.50 | 0.013 | per SD increase"
+"aPWV | Overall Survival| HR | 1.6 | 0.8 | 2.9 | NA | threshold comparison
+AIx75 | Overall Survival| HR | 1.6 | 0.9 | 2.8 | NA | threshold comparison
+β0 | Overall Survival | HR | 2.1 | 1.1 | 4.4 | NA | threshold comparison
+"
+"Augmentation Index | Hard CVE | HR | 1.08 | 1.01 | 1.14 | 0.016 | per 10% increase
+Pulse Pressure Amplification | All CVE | HR | 0.82 | 0.70 | 0.96 | 0.012 | per 10% increase
+Reflection Magnitude | All CVE | HR | 1.34 | 1.08 | 1.67 | 0.009 | per 10% increase
+Reflection Magnitude | Hard CVE | HR | 1.46 | 1.12 | 1.90 | 0.006 | per 10% increase
+Reflection Magnitude | New-onset CHF | HR | 2.69 | 1.79 | 4.04 | <0.0001 | per 10% increase"
+"AIX | All-cause mortality | RR | 1.51 | 1.23 | 1.86 | <0.00008 | per 10% increase
+AIX | CV mortality | RR | 1.48 | 1.16 | 1.90 | <0.0001 | per 10% increase
+PWV | All-cause mortality | RR | 1.16 | 1.06 | 1.28 | 0.00131 | per unit increase
+PWV | CV mortality | RR | 1.14 | 1.02 | 1.26 | 0.01689 | per unit increase"
+"haPWV | Cardiovascular mortality | HR | 1.37 | 1.03 | 1.83 | 0.032 | per SD increase
+haPWV | All-cause mortality | HR | 1.23 | 1.03 | 1.47 | 0.023 | per SD increase
+baPWV | Cardiovascular mortality | HR | 1.29 | 1.01 | 1.65 | 0.045 | per SD increase
+baPWV | All-cause mortality | HR | 1.16 | 1 | 1.36 | 0.057 | per SD increase
+C1 | Cardiovascular mortality | HR | 1.62 | 1.04 | 2.54 | 0.034 | per SD decrease
+C1 | All-cause mortality | HR | 1.08 | 0.89 | 1.30 | 0.449 | per SD decrease
+C2 | Cardiovascular mortality | HR | 1.69 | 1.09 | 2.63 | 0.019 | per SD decrease
+C2 | All-cause mortality | HR | 1.27 | 1.05 | 1.54 | 0.016 | per SD decrease"
+"Aix(75) | Composite endpoint | HR |  1.579 | 1.187 | 2.102 | 0.002 |  per % increase
+PWV | Composite endpoint | HR |  0.998 | 0.943 | 1.055 | 0.940 |  per unit increase"
+"Aortic pulse pressure | MACE | RR | 1.119 | 1.036 | 1.155 | 0.027 | per 10-mm Hg increase
+Augmentation index | MACE | RR | 1.191 | 1.056 | 1.372 | 0.01 | per 10% absolute increase"
+"- Central pulse pressure | MACE | HR | 1.17 | 1.08 | 1.26 | <0.001 | per SD increase
+- Forward pressure | MACE | HR | 1.12 | 1.04 | 1.20 | 0.002 | per SD increase
+- Backward pressure | MACE | HR | 1.11 | 1.03 | 1.19 | 0.003 | per SD increase
+- Augmentation index at 75 beats per minute | MACE | HR | 1.05 | 1.00 | 1.11 | 0.061 | per SD increase
+- Reflection magnitude | MACE | HR | 1.03 | 0.97 | 1.08 | 0.339 | per SD increase"
+"Carotid-femoral pulse wave velocity | Incident CVD | HR | 1.32 | 1.07 | 1.63 | 0.01 | per unit increase
+Primary pressure wave amplitude | Incident CVD | HR | 1.12 | 0.99 | 1.27 | 0.06 | per unit increase
+"
+"Central PP | Cardiovascular mortality | HR | 1.82 | 0.85 | 3.87 | NA | per 1-SD increase
+PWV | Cardiovascular mortality | HR | 1.6 | 1.24 | 2.06 | NA | per 1-SD increase
+Augmentation Index | Cardiovascular mortality | HR | 1.58 | 1.20 | 2.07 | NA | per 1-SD increase
+Augmented Pressure | Cardiovascular mortality | HR | 1.61 | 1.13 | 2.31 | NA | per 1-SD increase"
+"baPWV | Cardiovascular mortality | HR | 1.008 | 1.001 | 1.015 | 0.018 | per 10 cm/s increase
+baPWV | All-cause mortality| HR | 1.009 | 1.005 | 1.013 | <0.001 | per 10 cm/s increase
+UTCC | Cardiovascular mortality | HR | 1.134 | 1.041 | 1.236 | 0.004 | per unit increase
+UTCC | All-cause mortality | HR | 1.084 | 1.028 | 1.143 | 0.003 | per unit increase"
+"cAIx |Cardiovascular events  | HR | 1.082 | 0.671 | 1.744 | 0.746 | per SD increase 
+cAIx | Total events | HR | 1.089 | 0.719 | 1.651 | 0.687 | per SD increase 
+Central Augmented Pressure | Major CV events | 1.108 | 0.755 | 1.627 | 0.599 | per SD increase 
+Central Augmented Pressure | Total events | HR | 1.350 | 1.019 | 1.790 | 0.037 | per SD increase
+cfPWV | All events | HR | 1.288 | 0.994 | 1.669 | 0.056 | per SD increase
+cfPWV | Major CV events | HR | 1.252 | 0.946 | 1.657 | 0.116 | per SD increase "
+"PWV | Cardiovascular mortality | HR | 1.24 | 1.07 | 1.44 | 0.005 | per 1 m/s increase
+AMP | Cardiovascular mortality | HR | 1.41 | 1.03 | 1.92 | 0.030 | per 10% decrease
+Augmentation Index | Cardiovascular mortality | HR | 1.01 | 0.97 | 1.06 | 0.531 | per 1% increase
+CPP | Cardiovascular mortality | HR | 1.001 | 0.98 | 1.03 | 0.922 | per 1 mmHg increase
+
+"
+"PWV | Fatal and nonfatal CV events | HR | 1.349 | 1.104 | 1.649 | 0.003 | per SD increase
+CAP | Fatal and nonfatal CV events | HR | 1.487 | 1.219 | 1.814 | <0.001 | per SD increase"
+L/E SPTI | Heart Failure | HR | 1.24 | 1.14 | 1.34 | <0.0001 | per 1% increase
+"Augmentation Pressure | Major Adverse Cardiovascular Events | HR | 1.19 | 1.06 | 1.34 | 0.002 | per 10 mm Hg increase
+Augmentation Index | Major Adverse Cardiovascular Events | HR | 1.28 | 1.09 | 1.50 | 0.003 | per 10% increase
+Augmentation Pressure | Death | HR | 1.18 | 1.02 | 1.39 | 0.03 | per 10 mm Hg increase
+Augmentation Index | Death | HR | 1.22 | 0.98 | 1.52 | 0.056 | per 10% increase"
+"AIx | Primary endpoint | HR | 1.264 | 1.058 | 1.509 | 0.01 | per 10% increase
+AIx@75 | Primary endpoint | HR | 1.274 | 1.065 | 1.525 | 0.009 | per 10% increase
+Pulse wave transit time | Primary endpoint | HR | 0.848 | 0.747 | 0.963 | 0.01 | per 10 ms increase"
+"AIx | All-cause mortality | HR | 1.71 | 1.10 | 2.65 | 0.017 | per SD increase
+AIx | Cardiovascular and/or diabetes-related mortality | HR | 2.30 | 1.38 | 3.83 | 0.001 | per SD increase
+"
+"cAP | CV events| HR | 1.32 | 1.051 | 1.67 | 0.017 | per SD increase
+Pb | CV events | HR | 1.44 | 1.13 | 1.84 | 0.004 | per SD increase
+carotid PP | CV events | HR | 1.35 | 1.05 | 1.73 | 0.019 | per SD increase
+Augmentation Index | CV events | HR | 1.31 | 0.97 | 1.78 | 0.077 | per SD increase
+PWV| CV events | HR | 1.23 | 0.93 | 1.63 | 0.148 | per SD increase"
+"Carotid PP | All-cause mortality | HR | 1.4 | 1.1 | 1.8 | NA | per SD increase
+Brachial/carotid PP | All-cause mortality | HR | 0.5 | 0.3 | 0.8 | NA | per SD increase
+PWV | All-cause mortality | HR | 1.3 | 1.0 | 1.7 | NA | per SD increase"
+"AIx | In-hospital mortality | RR | 0.94 | 0.89 | 0.99 | 0.030 | per unit increase
+"
+"Central PP | Events | HR | 1.63 | 1.167| 2.26 | <0.01 | per 1-s.d. increase
+cAI | Events | HR | 1.68 | 1.03 | 2.74 | 0.04 | per 1-s.d. increase
+cAP | Events | HR | 1.76 | 1.24 | 2.50 | <0.01 | per 1-s.d. increase
+cf-PWV | Events | HR | 1.43 | 1.02 | 2.00 | 0.04 | per 1-s.d. increase"
+"SEVR | Fatal cardiovascular events | HR | 16 | 1.2 | 9.7 | 0.004 | threshold comparison
+SEVR | Combined cardiovascular events | HR | 7 | 1 | 9.7 | 0.009 | threshold comparison"
+"Reflection Magnitude | All-cause mortality | HR | 1.22 | 0.98 | 1.52 | 0.07 | per 10% increase
+Reflection Magnitude | Cardiovascular mortality | HR | 1.71 | 1.06 | 2.77 | 0.03 | per 10% increase
+Backward Pressure Wave Amplitude | All-cause mortality | HR | 2.03 | 1.08 | 3.81 | 0.03 | per 10 mm Hg increase
+Backward Pressure Wave Amplitude | Cardiovascular mortality | HR | 5.02 | 1.29 | 19.42 | 0.02 | per 10 mm Hg increase
+Forward Pressure Wave Amplitude | All-cause mortality  | HR | 0.55 | 0.32 | 0.93 | 0.03 | per 10 mm Hg increase
+Forward Pressure Wave Amplitude | Cardiovascular mortality | HR | 0.25 | 0.08 | 0.78 | 0.02 | per 10 mm Hg increase"
+"PWV | CV mortality | HR | 1.614 | 1.069 | 2.438 | 0.023 | per SD increase
+cPP | CV mortality | HR | 1.066 | 0.730 | 1.556 | 0.740 | per SD increase
+AIx | CV mortality | HR | 1.431 | 0.929 | 2.203 | 0.104 | per SD increase"
+"AI | Cardiovascular mortality | HR | 1.34 | 1.01 | 1.77 | NA | per SD increase
+RM | Cardiovascular mortality | HR | 1.37 | 1.07 | 1.76 | NA | per SD increase
+SC | Cardiovascular mortality | HR | 1.18 | 1.08 | 1.28 | <0.001 | per SD increase
+DC | Cardiovascular mortality | HR | 1.18 | 1.09 | 1.28 | <0.001 | per SD increase
+"
+Peripheral AIX | MACE | HR | 1.70 | 1.10 | 2.62 | .02 | per 10-unit increase
+SEVR | Cardiovascular mortality | RR | 0.78 | 0.33 | 0.87 | <0.001 | per unit increase
+"C2 | CVD | HR | 1.36 | 1.01 | 1.82 | 0.041 | per quartile decrease
+"

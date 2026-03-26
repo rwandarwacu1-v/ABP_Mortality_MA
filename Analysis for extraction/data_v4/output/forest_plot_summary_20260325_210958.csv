@@ -1,0 +1,37 @@
+"Exposure","Outcome","N_Studies","Pooled_HR","CI_Lower","CI_Upper","I2"
+"AIx","All Cause Mortality",10,1.23,1.06,1.43,91.9
+"AIx","Composite",11,1.25,1.12,1.4,56.2
+"AIx","CV Events",5,1.21,1.06,1.38,52.3
+"AIx","CV Mortality",8,1.44,1.21,1.73,75
+"AIx","MACE",4,1.19,1.04,1.36,72.4
+"AP","Composite",3,1.46,1.23,1.73,0
+"AP","CV Events",2,1.41,1.22,1.64,0
+"aPWV","All Cause Mortality",2,1.19,1.08,1.31,0
+"Arterial Compliance","All Cause Mortality",2,1.17,1,1.37,28.1
+"Arterial Compliance","CV Mortality",2,1.66,1.21,2.26,0
+"Arterial Compliance","Heart Failure",4,0.86,0.68,1.08,88.2
+"baPWV","All Cause Mortality",2,1.06,0.93,1.2,68.3
+"baPWV","CV Mortality",2,1.1,0.87,1.4,74.2
+"Central PP","Composite",4,1.23,1,1.52,68.7
+"Central PP","CV Events",2,1.39,1.12,1.73,0
+"Central PP","CV Mortality",4,1.17,0.91,1.5,53
+"Central PP","MACE",2,1.14,1.09,1.19,0
+"cfPWV","Composite",3,1.55,1.2,2,67.3
+"Distensibility","CV Events",7,1.05,0.98,1.13,48.7
+"Distensibility","CV Mortality",2,1.18,1.11,1.25,0
+"Other","All Cause Mortality",7,1.28,0.97,1.7,97.9
+"Other","Composite",2,1.34,1.13,1.58,8
+"Other","CV Events",4,1.16,1.01,1.32,68.6
+"Other","CV Mortality",3,1.11,0.96,1.27,85.8
+"Other","Heart Failure",3,1.09,0.82,1.43,86.8
+"Pb","CV Events",3,1.28,1.17,1.4,0
+"Pf","CV Events",4,1.23,1.11,1.35,36
+"PTT","All Cause Mortality",2,1.22,1.14,1.31,0
+"PWV","All Cause Mortality",4,1.2,1.13,1.27,0
+"PWV","Composite",3,1,0.95,1.06,0
+"PWV","CV Events",5,1.31,1.09,1.58,67.8
+"PWV","CV Mortality",6,1.29,1.15,1.44,46.6
+"Reflection Magnitude","All Cause Mortality",2,1.07,0.74,1.54,51.4
+"Reflection Magnitude","CV Events",2,1.39,1.17,1.64,0
+"Reflection Magnitude","CV Mortality",2,1.44,1.15,1.79,0
+"SEVR","CV Mortality",2,3.4,0.18,65.68,96.2

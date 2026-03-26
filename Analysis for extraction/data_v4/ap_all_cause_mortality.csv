@@ -1,0 +1,12 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+50,Aortic pressure augmentation predicts adverse cardiovascular events in patients with established coronary artery disease,10.1161/01.HYP.0000165025.16381.44,Augmentation Pressure,AP,Death,All_cause_mortality,HR,1.18,1.02,1.39,0.03,per 10 mm Hg increase,297,39.53,100,63.8,Prospective cohort study,hospital,low-compliance fluid-filled catheter; manual waveform analysis,Aortic,"Pulse pressure;
+Mean arterial pressure;
+Heart rate;
+Ejection fraction;
+Age;
+Height;
+ACEi;
+Beta-blocker;
+Statins;
+HDL;
+LDL;"

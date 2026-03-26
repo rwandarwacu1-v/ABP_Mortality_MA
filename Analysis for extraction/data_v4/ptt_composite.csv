@@ -1,0 +1,13 @@
+study_id,title,doi,exposure,exposure_standardized,outcome,outcome_standardized,effect_measure,estimate,ci_lower,ci_upper,p_value,scaling,sample_size,follow_up_months,percent_male,mean_age,study_design,recruitment_setting,measurement_method,measurement_site,adjustment_variables
+51,Pulse waveform characteristics predict cardiovascular events and mortality in patients undergoing coronary angiography,10.1097/HJH.0b013e328336c8e9,Pulse wave transit time,PTT,Primary endpoint,Composite,HR,0.848,0.747,0.963,0.01,per 10 ms increase,520,49,100,64,Prospective cohort study,hospital,SphygmoCor; applanation tonometry,Radial; Aortic (derived from radial),"Age;
+Blood pressure (MBP, PP);
+Prior MI;
+Prior stroke;
+Body height;
+Lipids (total cholesterol);
+Hypertension;
+Peripheral arterial disease;
+Cardiovascular disease history (extent of CAD);
+Heart rate;
+Antihypertensive medication use (ACE inhibitors, ARBs, beta-blockers, calcium channel blockers, nitrates);
+Cardiovascular disease history (PCI at baseline)"
